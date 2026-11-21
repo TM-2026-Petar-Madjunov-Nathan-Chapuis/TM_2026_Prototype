@@ -181,6 +181,37 @@
     flex-direction: column;
 }
 
+.SaveFileTemplate:hover {
+    scale: 1.1 1.1 1.1;
+    transition-duration: 0.15s;
+}
+
+.DeleteButton:hover {
+    right: 2%;
+    top: 10%;
+    height: 30%;
+    aspect-ratio: 1;
+    align-self: flex-end;
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    background-color: rgb(66, 109, 180);
+    background-image: url("project://database/Assets/UI/binIcon.svg?fileID=7388822144124034973&guid=abba3134728ec954a9c0e18a3aaac560&type=3#binIcon");
+    scale: 1.1 1.1 1.1;
+    transition-property: scale, background-color;
+    transition-duration: 0.15s, 0s;
+}
+
 .SaveFileName {
     width: auto;
     align-content: center;
@@ -188,68 +219,92 @@
     align-self: auto;
     justify-content: center;
     aspect-ratio: auto;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
 }
 
 .RenameButton {
-    width: 20px;
+    right: 2%;
+    top: auto;
+    bottom: 10%;
+    height: 30%;
     aspect-ratio: 1;
-    margin-left: 5px;
-    background-image: url("project://database/Assets/UI/rename.svg?fileID=7388822144124034973&guid=e1f8db9916e9b524a9699a5ec4807b2e&type=3#rename");
-    border-left-color: rgba(126, 126, 126, 0);
-    border-right-color: rgba(126, 126, 126, 0);
-    border-top-color: rgba(126, 126, 126, 0);
-    border-bottom-color: rgba(126, 126, 126, 0);
+    align-self: flex-end;
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
     border-top-width: 0;
     border-right-width: 0;
     border-bottom-width: 0;
     border-left-width: 0;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
     background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/UI/rename.svg?fileID=7388822144124034973&guid=e1f8db9916e9b524a9699a5ec4807b2e&type=3#rename");
+}
+
+.RenameButton:hover {
+    right: 2%;
+    top: auto;
+    bottom: 10%;
+    height: 30%;
+    aspect-ratio: 1;
+    align-self: flex-end;
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    background-color: rgb(66, 109, 180);
+    background-image: url("project://database/Assets/UI/rename.svg?fileID=7388822144124034973&guid=e1f8db9916e9b524a9699a5ec4807b2e&type=3#rename");
+    transition-duration: 0.15s, 0s;
+    scale: 1.1 1.1 1.1;
+    transition-property: scale, background-color;
 }
 
 .DeleteButton {
+    right: 2%;
+    top: 10%;
+    height: 30%;
     aspect-ratio: 1;
-    width: 20px;
-    margin-right: 5px;
-    background-image: url("project://database/Assets/UI/binIcon.svg?fileID=7388822144124034973&guid=abba3134728ec954a9c0e18a3aaac560&type=3#binIcon");
+    align-self: flex-end;
+    position: absolute;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
     border-top-width: 0;
     border-right-width: 0;
     border-bottom-width: 0;
     border-left-width: 0;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
     background-color: rgba(0, 0, 0, 0);
-}
-
-.PauseMenuButtonsUSS.RenameButton {
-    border-width: 0;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
-}
-
-.PauseMenuButtonsUSS.DeleteButton {
-    border-width: 0;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
-}
-
-.PauseMenuButtonsUSS.RenameButton:hover,
-.PauseMenuButtonsUSS.DeleteButton:hover {
-    aspect-ratio: 1;
-    width: 20px;
-    height: 20px;
-    margin-top: 0;
-    margin-bottom: 0;
-    scale: 1.1 1.1;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
-}
-
-.PauseMenuButtonsUSS.RenameButton:hover {
-    margin-left: 5px;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
-}
-
-.PauseMenuButtonsUSS.DeleteButton:hover {
-    margin-right: 5px;
-    -unity-font-definition: url("project://database/Assets/Font/Barlow_Condensed/BarlowCondensed-Medium.ttf?fileID=12800000&guid=c06f3f986c1b1d646a8e06a534fd74a0&type=3#BarlowCondensed-Medium");
+    background-image: url("project://database/Assets/UI/binIcon.svg?fileID=7388822144124034973&guid=abba3134728ec954a9c0e18a3aaac560&type=3#binIcon");
 }
 
 .BottomHolder {
@@ -571,44 +626,6 @@
     bottom: 0%;
 }
 
-.RenameButton {
-    align-self: flex-end;
-    width: auto;
-    position: absolute;
-    height: 30%;
-    top: auto;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-top: 10px;
-    padding-right: 12px;
-    padding-bottom: 10px;
-    padding-left: 12px;
-    background-color: rgba(46, 46, 46, 0);
-    right: 2%;
-    bottom: 10%;
-}
-
-.DeleteButton {
-    height: 30%;
-    width: auto;
-    align-self: flex-end;
-    bottom: auto;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-top: 10px;
-    padding-right: 12px;
-    padding-bottom: 10px;
-    padding-left: 12px;
-    position: absolute;
-    background-color: rgba(46, 46, 46, 0);
-    right: 2%;
-    top: 10%;
-}
-
 .SaveFileDate {
     height: 40%;
     align-self: center;
@@ -735,10 +752,77 @@
 .TextFieldLabel:focus > .unity-base-field__label {
     color: rgb(255, 255, 255);
 }
+
 .Label {
-    color: rgb(255, 255, 255);   
+    color: rgb(255, 255, 255);
 }
 
 .TextFieldInput #unity-text-input {
     --unity-cursor-color: rgb(255, 255, 255);
+}
+
+.PlayButton {
+    position: absolute;
+    align-self: center;
+    justify-content: flex-start;
+    bottom: 5%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    aspect-ratio: 2;
+    width: 50%;
+    background-color: rgb(46, 46, 46);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+}
+
+.PlayButton:hover {
+    position: absolute;
+    align-self: center;
+    justify-content: flex-start;
+    bottom: 5%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    aspect-ratio: 2;
+    width: 50%;
+    background-color: rgb(66, 109, 180);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    transition-duration: 0.15s;
+    scale: 1.1 1.1 1.1;
 }

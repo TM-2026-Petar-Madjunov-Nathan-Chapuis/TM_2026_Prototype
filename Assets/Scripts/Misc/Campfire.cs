@@ -122,6 +122,23 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
     {
         CampfireSaveData saveData = JsonConvert.DeserializeObject<CampfireSaveData>(data);
         this.campfireState = (CampfireState)saveData.campfireStateIndex;
+        this.ApplyCampfireState();
+    }
+
+    private void ApplyCampfireState()
+    {
+        this.meshFilter.mesh = this.campfireState switch //selects right mesh based on the saved state.
+        {
+            CampfireState.Empty => null,
+            CampfireState.OneLog => this.onelog,
+            CampfireState.TwoLogs => this.twologs,
+            CampfireState.ThreeLogs => this.threelogs,
+            CampfireState.FourLogs => this.fourlogs, //right now this isnt used because four logs are gettting lit immediately.
+            CampfireState.Lit => this.fourlogs,
+        };
+
+        var emission = this.fireParticles.emission;
+        emission.enabled = this.campfireState == CampfireState.Lit; //light the fire if its lit.
     }
 }
 public enum CampfireState

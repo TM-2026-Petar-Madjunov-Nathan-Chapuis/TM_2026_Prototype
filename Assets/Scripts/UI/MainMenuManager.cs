@@ -4,9 +4,12 @@ using System.Runtime.CompilerServices;
 using TM.Input;
 using TM.Misc;
 using TM.Saving;
+using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using Button = UnityEngine.UIElements.Button;
+using TextField = UnityEngine.UIElements.TextField;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -30,10 +33,11 @@ public class MainMenuManager : MonoBehaviour
 
     private Button BackFromLoadingToPause;
     private Button CreateNewSaveButtonLink;
+    private Label RenamingWarningLabel;
     //SAVE INFO MENU
     private VisualElement SaveInfosMenu;
     private VisualElement SaveImage;
-    private VisualElement SaveName;
+    private Label SaveName;
     private Label FirstTimeDateValue;
     private Label LastTimeDateValue;
     private Label TimePlayedValue;
@@ -43,13 +47,14 @@ public class MainMenuManager : MonoBehaviour
     private VisualElement CreateNewSaveMenu;
     private Button BackFromCreatingNewSaveToPause;
     private Button CreateNewSaveFromTextField;
-    private Label WarningLabel;
+    private Label NewSaveWarningLabel;
 
     private VisualElement selectedSaveFile;
 
     private bool CreateNewSaveMenuIsOpen;
     private bool loadingMenuIsOpen;
     private bool settingsMenuIsOpen;
+    private bool renaming;
 
     private VisualElement root;
     void Start()
@@ -70,9 +75,12 @@ public class MainMenuManager : MonoBehaviour
         LoadFileList = LoadSaveMenu.Q<VisualElement>("FileSelection");
         BackFromLoadingToPause = LoadSaveMenu.Q<Button>("BackFromLoadingToPause");
         CreateNewSaveButtonLink = LoadSaveMenu.Q<Button>("GoToCreateNewSaveButton");
+        RenamingWarningLabel = LoadSaveMenu.Q<Label>("RenamingWarningLabel");
+        RenamingWarningLabel.style.display = DisplayStyle.None;
 
         SaveInfosMenu = root.Q<VisualElement>("SaveInfosMenu");
         SaveImage = SaveInfosMenu.Q<VisualElement>("SaveImage");
+        SaveName = SaveInfosMenu.Q<Label>("SaveName");
         FirstTimeDateValue = SaveInfosMenu.Q<Label>("FirstTimeDateValue");
         LastTimeDateValue = SaveInfosMenu.Q<Label>("LastTimeDateValue");
         TimePlayedValue = SaveInfosMenu.Q<Label>("TimePlayedValue");
@@ -82,8 +90,8 @@ public class MainMenuManager : MonoBehaviour
         BackFromCreatingNewSaveToPause = CreateNewSaveMenu.Q<Button>("BackFromCreatingNewSaveToPause");
         textField = CreateNewSaveMenu.Q<TextField>("NewSaveField");
         CreateNewSaveFromTextField = CreateNewSaveMenu.Q<Button>("CreateNewSaveButton");
-        WarningLabel = CreateNewSaveMenu.Q<Label>("WarningLabel");
-        WarningLabel.style.display = DisplayStyle.None;
+        NewSaveWarningLabel = CreateNewSaveMenu.Q<Label>("WarningLabel");
+        NewSaveWarningLabel.style.display = DisplayStyle.None;
 
         settingsMenuIsOpen = true;
         OpenSettingsAction(new ClickEvent()); // ferme le menu au début
@@ -96,6 +104,8 @@ public class MainMenuManager : MonoBehaviour
 
         MainMenu.style.display = DisplayStyle.Flex;
         CloseMenuBySwiping(MainMenu, false, 0.5f);
+
+        textField.maxLength = 21;
         
         CloseMenuBySwiping(SaveInfosMenu, true, 0f);
 
@@ -147,6 +157,7 @@ public class MainMenuManager : MonoBehaviour
         {
             this.selectedSaveFile = null;
             ShowAndHideSelectedMenu();
+            RenamingWarningLabel.style.display = DisplayStyle.None;
             LoadSaveMenu.style.display = DisplayStyle.Flex;
             //MainMenu.style.display = DisplayStyle.None;
             CloseMenuBySwiping(MainMenu, true, 0.5f);
@@ -188,13 +199,37 @@ public class MainMenuManager : MonoBehaviour
                 VisualElement separator = new VisualElement();
                 separator.AddToClassList("BackgroundSeparator");
 
+                TextField renameTextField = new TextField();
+                renameTextField.RegisterCallback<FocusOutEvent>(evt => //when the text field is unfocused, that means the user has renamed it, meaning we execute the renaming.
+                {
+                    renameTextField.schedule.Execute(() =>
+                    {
+                        if (!renaming) return;
+
+                        string newName = renameTextField.value.Trim();
+                        bool renameSucceeded = newName == file || SaveSlotManager.Instance.renameSaveFile(file, newName);
+                        ExitRenaming();
+
+                        if (!renameSucceeded)
+                        {
+                            RenamingWarningLabel.text = "That save name is invalid or already exists.";
+                            RenamingWarningLabel.style.display = DisplayStyle.Flex;
+                        }
+                    }).ExecuteLater(1); //short delay because sometimes it doesnt work without, the name does register before the renaming.
+                });
+                renameTextField.maxLength = 21;
+                renameTextField.AddToClassList("removeTextFieldLabel");
+                // Only commit changes on enter or focus loss, in sum when the user finallise his typing.
+                renameTextField.isDelayed = true;
+                renameTextField.style.display = DisplayStyle.None; //hide it unitl renaming.
+
                 Label saveName = new Label();
                 saveName.text = file;
                 saveName.AddToClassList("SaveFileName");
 
                 Button renameButton = new Button();
                 renameButton.AddToClassList("RenameButton");
-                renameButton.RegisterCallback<ClickEvent>(evt => RenameSavefile(file));
+                renameButton.RegisterCallback<ClickEvent>(evt => RenameSavefile(file, renameTextField, saveName));
 
                 Button deleteButton = new Button();
                 deleteButton.AddToClassList("DeleteButton");
@@ -219,6 +254,7 @@ public class MainMenuManager : MonoBehaviour
                 hiddenButton.RegisterCallback<ClickEvent>(evt => SelectSaveFile(evt, saveFile, file));
 
                 background.Add(separator);
+                background.Add(renameTextField);
                 background.Add(saveName);
                 background.Add(renameButton);
                 background.Add(deleteButton);
@@ -240,7 +276,7 @@ public class MainMenuManager : MonoBehaviour
             CloseMenuBySwiping(MainMenu, false, 0.5f);
             BackFromCreatingNewSaveToPause.UnregisterCallback<ClickEvent>(OpenCreateNewSaveMenuAction);
             CreateNewSaveFromTextField.UnregisterCallback<ClickEvent>(TryCreateNewSaveAction);
-            WarningLabel.style.display = DisplayStyle.None;
+            NewSaveWarningLabel.style.display = DisplayStyle.None;
             CreateNewSaveMenuIsOpen = false;
         }
         else
@@ -255,7 +291,7 @@ public class MainMenuManager : MonoBehaviour
             CloseMenuBySwiping(MainMenu, true, 0.5f);
             BackFromCreatingNewSaveToPause.RegisterCallback<ClickEvent>(OpenCreateNewSaveMenuAction);
             CreateNewSaveFromTextField.RegisterCallback<ClickEvent>(TryCreateNewSaveAction);
-            WarningLabel.style.display = DisplayStyle.None;
+            NewSaveWarningLabel.style.display = DisplayStyle.None;
             CreateNewSaveMenuIsOpen = true;
         }
     }
@@ -265,15 +301,15 @@ public class MainMenuManager : MonoBehaviour
         if (string.IsNullOrEmpty(fileName))
         {
             //ADD NOT WORKING SOUND
-            WarningLabel.text = "Fill the text field to create a new Save";
-            WarningLabel.style.display = DisplayStyle.Flex;
+            NewSaveWarningLabel.text = "Fill the text field to create a new Save";
+            NewSaveWarningLabel.style.display = DisplayStyle.Flex;
             return;
         }
 
         if (!SaveSlotManager.Instance.CreateSaveFile(fileName))
         {
-            WarningLabel.text = "That save name is invalid or already exists.";
-            WarningLabel.style.display = DisplayStyle.Flex;
+            NewSaveWarningLabel.text = "That save name is invalid or already exists.";
+            NewSaveWarningLabel.style.display = DisplayStyle.Flex;
             return;
         }
         SaveSlotManager.Instance.SelectSaveFile(fileName);
@@ -285,6 +321,7 @@ public class MainMenuManager : MonoBehaviour
             SaveInfosMenu.style.display = DisplayStyle.Flex;
             CloseMenuBySwiping(SaveInfosMenu, false, 0.5f);
             SaveFile saveFileInfo = SaveSlotManager.Instance.GetSaveFileInfo(this.selectedSaveFile.userData as string);
+            SaveName.text = this.selectedSaveFile.userData as string;
             LastTimeDateValue.text = saveFileInfo.lastSavedAtUtc.ToString();
             FirstTimeDateValue.text = saveFileInfo.createdAtUtc.ToString();
             TimePlayedValue.text = FormatPlayTime(saveFileInfo.totalPlaySeconds);
@@ -334,9 +371,47 @@ public class MainMenuManager : MonoBehaviour
     {
         SaveSlotManager.Instance.DeleteSaveFile(fileName);
     }
-    private void RenameSavefile(string filename)
+    private void RenameSavefile(string filename, TextField renameTextField, Label saveName)
     {
-        
+        if (!renaming)
+        {
+            renaming = true;
+            renameTextField.value = filename;
+            renameTextField.style.display = DisplayStyle.Flex;
+            saveName.style.display = DisplayStyle.None;
+            renameTextField.Focus();
+
+            renameTextField.RegisterValueChangedCallback(evt =>
+            {
+                Debug.Log("triggered");
+                string newName = renameTextField.value.Trim();
+                if (renaming && newName != filename)
+                {
+                    bool renamingWorked = SaveSlotManager.Instance.renameSaveFile(filename, newName);
+                    ExitRenaming();
+
+                    if (!renamingWorked)
+                    {
+                        RenamingWarningLabel.text = "That save name is invalid or already exists.";
+                        RenamingWarningLabel.style.display = DisplayStyle.Flex;
+                    }
+                }
+            });
+        }
+    }
+    private void ExitRenaming()
+    {
+        if (renaming)
+        {
+            renaming = false;
+            ShowAndHideLoadingMenu();
+            ShowAndHideLoadingMenu(); //refreshes the whole window.
+            if (this.selectedSaveFile != null)
+            {
+                this.selectedSaveFile = null;
+                this.ShowAndHideSelectedMenu();
+            }
+        }
     }
     private void PlaySelectedAction(ClickEvent clickEvent)
     {

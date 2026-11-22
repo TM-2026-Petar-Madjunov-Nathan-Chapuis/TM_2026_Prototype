@@ -21,6 +21,7 @@
             <ui:Button name="BackFromLoadingToPause" text="←" class="BackToMMButtons"/>
             <ui:Label text="Load a save file" name="Label" double-click-selects-word="false" style="color: rgb(255, 255, 255); font-size: 32%; -unity-text-align: upper-center; top: auto; position: relative; align-self: auto; height: 37px; align-items: auto; align-content: auto; justify-content: center; flex-direction: column; margin-top: 0%; margin-right: 0%; margin-bottom: 0%; margin-left: 0%; -unity-font-definition: resource(&quot;Font/Barlow_Condensed/BarlowCondensed-SemiBold&quot;);"/>
             <ui:VisualElement style="flex-grow: 0; flex-shrink: 1; width: 10%; aspect-ratio: 1;"/>
+            <ui:Label text="That save name is invalid or already exists." name="RenamingWarningLabel" style="color: rgb(255, 126, 126); font-size: 16px; width: 100%; -unity-text-align: upper-center; display: flex; position: absolute; bottom: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
         </ui:VisualElement>
         <ui:VisualElement name="BottomRow" style="flex-grow: 1; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; display: flex;">
             <ui:VisualElement name="FileSelection" class="PauseMenuBorder" style="flex-grow: 1; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; transition-duration: 0s;">
@@ -48,6 +49,7 @@
                 <ui:VisualElement name="SaveFileTemplateNoButton" class="SaveFileTemplate">
                     <ui:VisualElement name="Background" class="SaveFileBackground">
                         <ui:VisualElement name="Separator" class="BackgroundSeparator"/>
+                        <ui:TextField label="Text Field" placeholder-text="filler text" class="removeTextFieldLabel"/>
                         <ui:Label text="Save 2" name="SaveName" class="SaveFileName"/>
                         <ui:Button text="" name="RenameButton" class="RenameButton"/>
                         <ui:Button text="" name="DeleteButton" class="DeleteButton"/>

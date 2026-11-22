@@ -90,7 +90,7 @@ namespace TM.Inventory
             item.Rotate();
             if (this.CanPlace(item, item.position))
             {
-                this.RemoveItem(item);
+                this.RemoveItem(item); 
                 Vector2Int size = item.itemData.size;
                 if(item.rotated)
                 {
@@ -104,6 +104,7 @@ namespace TM.Inventory
                         itemGridMap[x,y] = item;
                     }
                 }
+                this.itemsList.Add(item);
                 return true;
             }
             else

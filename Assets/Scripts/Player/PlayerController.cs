@@ -10,6 +10,8 @@ namespace TM.Player
     {
         [Header("References")]
         private CharacterController controller;
+        private int footstepGroundMask;
+        private int snowTerrainLayer;
         [Header("MouvementSettings")]
         [SerializeField] private float speed = 5f;
         [SerializeField] private float jumpForce = 5f;
@@ -22,6 +24,7 @@ namespace TM.Player
         private static readonly int FallingHash = Animator.StringToHash("falling");
         public bool falling = false;
         public bool IsGrounded => controller != null && controller.isGrounded;
+        public bool isInCave = false;
 
         public string UID => "PlayerController";
 
@@ -29,6 +32,7 @@ namespace TM.Player
         {
             Debug.Log(Application.persistentDataPath);
             controller = GetComponent<CharacterController>();
+
         }
         private void OnEnable()
         {
@@ -69,6 +73,19 @@ namespace TM.Player
 
             controller.Move(xYZPlayerMouvement);
             animator.SetFloat(SpeedHash, Math.Clamp(Vector3.Magnitude(controller.velocity) / speed, 0, 1)); // divide by default speed to get 0 -> 1 value (above default speed will default to 1)
+        }
+        public void Step()
+        {
+            if (!controller.isGrounded)
+            {
+                return;
+            }
+            Vector3 horizontalVelocity = new Vector3(this.controller.velocity.x, 0, this.controller.velocity.z);
+            if (horizontalVelocity.sqrMagnitude < 0.1f)
+            {
+                return;
+            }
+            this.GetComponent<AudioSource>().PlayOneShot(isInCave ? SoundsManager.Instance.GravelFootstep() : SoundsManager.Instance.SnowFootstep());
         }
         private void Jump(InputValues inputValues) //only called when jump button is pressed (and parameter is just for type checking, doesnt do anything)
         {

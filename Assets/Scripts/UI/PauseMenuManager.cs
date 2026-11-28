@@ -105,7 +105,7 @@ public class PauseMenuManager : MonoBehaviour, ISaveable
             }
 
         }
-        else // menuIsOpen == false
+        else if (Time.timeScale != 0f) // menuIsOpen == false
         {
             ShowPauseMenu();
             GameStateManager.Instance.FreezeTime();

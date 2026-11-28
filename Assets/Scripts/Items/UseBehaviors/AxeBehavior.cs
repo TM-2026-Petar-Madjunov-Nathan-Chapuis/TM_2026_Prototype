@@ -13,7 +13,10 @@ namespace TM.Items
             if (!pressed) return;
             if (heldItem.itemData is AxeData)
             {
-                heldItem.Animate(animationTrigger);
+                if (heldItem.Animate(animationTrigger))
+                {
+                    heldItem.player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerAxeSwing);
+                }
             }
             else
             {
@@ -28,6 +31,7 @@ namespace TM.Items
 
                     if (treeFall != null)
                     {
+                        player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerAxeHit);
                         treeFall.Fall(
                             player.GetComponent<InventoryManager>(),
                             player.transform.position
@@ -37,10 +41,12 @@ namespace TM.Items
                 {
                     Vector3 playerpos = heldItem.player.gameObject.transform.position;
                     Vector3 relative = collider.gameObject.transform.position - playerpos;
+                    player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerAxeHit);
                     collider.gameObject.GetComponent<Rigidbody>().AddForce(relative.normalized * axeData.knockbackForce);
                 }
                 if (collider.gameObject.GetComponent<HealthManager>())
                 {
+                    player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.foxHitSound);
                     Vector3 playerpos = heldItem.player.gameObject.transform.position;
                     Vector3 relative = collider.gameObject.transform.position - playerpos;
                     collider.gameObject.GetComponent<HealthManager>().TakeDamage(axeData.damage, "Was stuck by " + axeData.name);

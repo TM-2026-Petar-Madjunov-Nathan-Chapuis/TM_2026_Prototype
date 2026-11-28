@@ -15,8 +15,8 @@ public class HeldItem : MonoBehaviour
     public void AnimationUse(InventoryItem inventoryItem) {
         this.itemData.useBehavior.OnAnimationUse(this, player, inventoryItem);
     }
-    public void Animate(string triggerName)
+    public bool Animate(string triggerName)
     {
-        this.playerItemController.Animate(triggerName);
+        return this.playerItemController.Animate(triggerName);
     }
 }

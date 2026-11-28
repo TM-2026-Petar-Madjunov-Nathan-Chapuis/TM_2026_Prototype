@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using TM.Inventory;
 using TM.Player;
 using TM.Saving;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
@@ -42,6 +43,7 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
         if (playerItemController.heldItemGameobject?.GetComponent<HeldItem>().itemData.GetItemType() == ItemType.Combustible)//clearly UGLY
         {
             player.GetComponent<InventoryManager>().DestroyItem(playerItemController.heldItem);
+            player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerPlaceLog);
             GameObject.Destroy(playerItemController.heldItemGameobject);
             this.IncrementFire();
         }
@@ -80,6 +82,7 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
             var emmision = this.fireParticles.emission;
             emmision.enabled = true;
             this.meshFilter.mesh = fourlogs;
+            this.GetComponent<AudioSource>().Play();
         }
         else if (this.campfireState == CampfireState.Lit)
         {
@@ -104,9 +107,11 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
 
             this.fireParticles.Emit(emitParams, 1);
         }
+        this.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.fireWoosh);
     }
     void Start()
     {
+        this.GetComponent<AudioSource>().clip = SoundsManager.Instance.fireBurning;
         this.meshFilter.mesh = null;
         var emission = this.fireParticles.emission;
         emission.enabled = false;
@@ -139,6 +144,7 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
 
         var emission = this.fireParticles.emission;
         emission.enabled = this.campfireState == CampfireState.Lit; //light the fire if its lit.
+        if (this.campfireState == CampfireState.Lit) this.GetComponent<AudioSource>().Play();
     }
 }
 public enum CampfireState

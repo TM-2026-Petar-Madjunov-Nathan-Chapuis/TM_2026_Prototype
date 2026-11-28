@@ -1872,6 +1872,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1387130483}
   - component: {fileID: 1387130484}
+  - component: {fileID: 1387130485}
   m_Layer: 5
   m_Name: MenuUIDoc
   m_TagString: Untagged
@@ -1917,6 +1918,20 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &1387130485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387130482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0ef87565bc14e043ac37b80e59885d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocSounds
+  document: {fileID: 1387130484}
+  audioSource: {fileID: 5665060520336066177}
 --- !u!1001 &1394799028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2406,8 +2421,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 504749424885558415, guid: 5ad68d3bcf045b143b6e3f88992ae20b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1603425645}
   m_SourcePrefab: {fileID: 100100000, guid: 5ad68d3bcf045b143b6e3f88992ae20b, type: 3}
+--- !u!1 &1603425643 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 504749424885558415, guid: 5ad68d3bcf045b143b6e3f88992ae20b, type: 3}
+  m_PrefabInstance: {fileID: 1603425642}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1603425644 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1498616176537184250, guid: 5ad68d3bcf045b143b6e3f88992ae20b, type: 3}
+  m_PrefabInstance: {fileID: 1603425642}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603425643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+--- !u!114 &1603425645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603425643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0ef87565bc14e043ac37b80e59885d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocSounds
+  document: {fileID: 1603425644}
+  audioSource: {fileID: 5665060520336066177}
 --- !u!1 &1607080724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3973,6 +4021,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1892611318}
   m_SourcePrefab: {fileID: 100100000, guid: 9857a62c2cc9cad4eb658bfe7a994531, type: 3}
+--- !u!82 &5665060520336066177 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8744268916714765013, guid: 9857a62c2cc9cad4eb658bfe7a994531, type: 3}
+  m_PrefabInstance: {fileID: 5665060520336066176}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

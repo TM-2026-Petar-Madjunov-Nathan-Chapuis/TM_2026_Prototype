@@ -6,10 +6,15 @@ namespace TM.Player
     //smal script that sits on the model gameobject that has the animator, and redirects the animations events to their coresponding scripts
     {
         public playerItemController playerItemController;
-
+        public PlayerController playerController;
         public void CastRay()
         {
             playerItemController.CastRay();
+        }
+
+        public void Step()
+        {
+            playerController.Step();
         }
 
         public void AnimationEnd()

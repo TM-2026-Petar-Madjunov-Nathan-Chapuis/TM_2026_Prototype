@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2273982308420414712}
   - component: {fileID: 7801781671350518359}
-  - component: {fileID: 6454100980526233923}
   - component: {fileID: 5169617785573002150}
   - component: {fileID: 3046896732346580851}
   m_Layer: 3
@@ -86,14 +85,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &6454100980526233923
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621180942440876414}
-  m_Enabled: 1
 --- !u!114 &5169617785573002150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -477,6 +468,7 @@ GameObject:
   - component: {fileID: 4960281438143238343}
   - component: {fileID: 8514360170338161013}
   - component: {fileID: 3833125683791849993}
+  - component: {fileID: 8744268916714765013}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -549,6 +541,7 @@ MonoBehaviour:
   stickToGroundFactor: 400
   animator: {fileID: 2991158274922668805}
   falling: 0
+  isInCave: 0
 --- !u!114 &2327216549896367930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -720,6 +713,103 @@ MonoBehaviour:
     m_Bits: 1024
   playerCamera: {fileID: 2327216549896367930}
   crosshairManager: {fileID: 0}
+--- !u!82 &8744268916714765013
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2303917331248119258}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 175
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6306564139560399211
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085,3 +1175,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationEvents
   playerItemController: {fileID: 8514360170338161013}
+  playerController: {fileID: 3200463914119729661}

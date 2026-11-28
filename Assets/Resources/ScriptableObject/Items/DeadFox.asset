@@ -15,20 +15,19 @@ MonoBehaviour:
   description: 'This gentle creature once danced beneath the moonlight. Now, it lies
     still, its final breath spent for a moment of your hunger.
 
-    A life of quiet
-    paws and curious eyes, ended by a hand that will never know the warmth it took
-    away.
+    It never knew
+    your name, never wished you harm. Yet here it rests, a small and silent price
+    for a world that calls killing survival.
 
-    It never knew your name, never wished you harm. Yet here it rests,
-    a small and silent price for a world that calls killing survival.
+    The fox had a thousand paths left
+    to wander, a thousand dawns left to greet. You gave it only one final sunset.
 
-    The fox
-    had a thousand paths left to wander, a thousand dawns left to greet. You gave
-    it only one final sunset.
-
-    Its fur is still soft, its body still warm. How
-    strange that something so full of life should become so easily carried.'
+    Its
+    fur is still soft, its body still warm. How strange that something so full of
+    life should become so easily carried.'
   size: {x: 2, y: 2}
+  uuid:
+    uuid: 281595826
   icon: {fileID: 21300000, guid: 82863b81a34f008448007dab3808e22f, type: 3}
   iconRotated: {fileID: 21300000, guid: 21c64f206291de44d8d238846098b0b2, type: 3}
   useBehavior: {fileID: 0}

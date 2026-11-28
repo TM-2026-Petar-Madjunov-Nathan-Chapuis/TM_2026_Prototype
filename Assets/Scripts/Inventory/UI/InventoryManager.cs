@@ -27,6 +27,7 @@ namespace TM.Inventory.UI
         private VisualElement itemWheelHolder;
         private Dictionary<Vector2, Vector2Int> allParentToIndexPositions;
         private int switchFrameTime;
+        private bool hasDragged; //keeps track if the item moved during the dragging for sound feedback puproses
         
         //LOWER "MANAGERS"
         private GridHighlighter gridHighlighter;
@@ -162,6 +163,8 @@ namespace TM.Inventory.UI
             }
             foreach (VisualElement item in this.itemsElements)
             { //add the drag and drop behaviour/manipulator
+                if (item == null) continue;
+
                 ItemDragManipulator itemDragManipulator = new ItemDragManipulator(item);
                 itemDragManipulator.OnDragEndEvent += HandleDragEnd;
                 itemDragManipulator.OnDragMoveEvent += HandleDragging;
@@ -197,6 +200,11 @@ namespace TM.Inventory.UI
         }
         private void HandleDragEnd(VisualElement item)
         {
+            if (hasDragged)//play sound only if item moved
+            {
+                player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerInventoryItemDrop);
+            }
+
             InventoryItem inventoryItem = item.userData as InventoryItem;
             gridHighlighter.ClearColors();
             itemWheelManager.ClearHighlight();
@@ -267,6 +275,7 @@ namespace TM.Inventory.UI
         }
         private void HandleDragging(VisualElement item, Vector2 pointerPos)
         {
+            hasDragged = true; //notify the movement.
             if (switchFrameTime>=0) switchFrameTime++;
             if (switchFrameTime > 3) {switchFrameTime = -1; this.dropAreaManager.SwitchToDropArea();}//we consider this dragging and so put the option to drop items.
             gridHighlighter.OnDragMove(this.gridElements, item, this.inventoryManager, this.allParentToIndexPositions);
@@ -276,12 +285,14 @@ namespace TM.Inventory.UI
         }
         private void HandleDragStart(VisualElement item)
         {
+            hasDragged = false;
             this.switchFrameTime = 0;
             ItemSelector.Select(item, item.userData as InventoryItem, inventoryManager, this.itemWheelHolder);
+            player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerInventoryItemGrab);
         }
         private void HandleRotate(VisualElement item)
         {
-
+            player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerButtonClick);
             InventoryItem inventoryItem = item.userData as InventoryItem;
             if (gridHighlighter.isGridHighlighted) //the item is dragging, so we hold its rotated state and the handledropdown gets it back if it fails.
             {

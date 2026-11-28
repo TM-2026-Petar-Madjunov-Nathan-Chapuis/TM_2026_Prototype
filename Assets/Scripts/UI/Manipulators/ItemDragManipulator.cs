@@ -19,6 +19,7 @@ namespace TM.UI
 
         public ItemDragManipulator(VisualElement target)
         {
+            target.AddToClassList("no-click-sound"); //tels the uidoc sound to not play sound, the drag and drop are made by inventory manager already for these.
             this.target = target;
         }
         //this is where you register the callbacks for events

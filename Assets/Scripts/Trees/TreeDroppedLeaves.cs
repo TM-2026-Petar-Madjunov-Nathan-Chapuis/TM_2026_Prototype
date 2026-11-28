@@ -5,6 +5,10 @@ public class TreeDroppedLeaves : MonoBehaviour
 {
     private float? timerSeconds;
     [SerializeField] private ParticleSystem leavesParticlesSystem;
+    void Start()
+    {
+        this.GetComponent<AudioSource>().clip = SoundsManager.Instance.treeFall;
+    }
     void Update()
     {
         if (timerSeconds != null)
@@ -21,5 +25,6 @@ public class TreeDroppedLeaves : MonoBehaviour
     {
         this.timerSeconds = timerSeconds;
         leavesParticlesSystem.Emit(count);
+        this.GetComponent<AudioSource>().Play();
     }
 }

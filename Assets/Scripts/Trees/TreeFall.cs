@@ -2,12 +2,14 @@ using System;
 using TM.Inventory;
 using TM.Items;
 using Unity.AppUI.UI;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace TM.Misc
 {
     public class TreeFall : MonoBehaviour
     {
+
         [SerializeField] private GameObject droppedWorldItemPrefabs;
         [SerializeField] public GameObject particlesSystem;
         [SerializeField] int leavesParticlesCount;
@@ -16,7 +18,7 @@ namespace TM.Misc
         [SerializeField, Range(1, 10)]
         private int UpperLootBound;
         [SerializeField, Range(1, 10)]
-        private int LowerLootBound;
+        private int LowerLootBound;        
         public void Fall(InventoryManager inventoryManager, Vector3 playerPosition)
         {
             Vector3 direction = Vector3.Normalize(this.transform.position - playerPosition);

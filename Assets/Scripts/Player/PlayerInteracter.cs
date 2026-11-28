@@ -30,7 +30,7 @@ public class PlayerInteracter : MonoBehaviour
             }
             if (!crosshairManager.selected)
             {
-            crosshairManager.Select();                
+                crosshairManager.Select();                
             }
         }
         else

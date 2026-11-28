@@ -6,6 +6,7 @@ public class FoxHealth : HealthManager
     public override void TakeDamage(float ammount, string source)
     {
         Debug.Log("Fox took damage : " + ammount + " by " + source + " they had " + this.health);
+        this.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.foxRunSqueak);
         this.health -= ammount;
         if (this.health < 0)
         {

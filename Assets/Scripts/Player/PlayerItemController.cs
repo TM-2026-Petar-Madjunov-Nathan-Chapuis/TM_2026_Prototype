@@ -45,17 +45,18 @@ namespace TM.Player
                 heldItemComponent.playerItemController = this;
             }
         }
-        public void Animate(string triggerName)
+        public bool Animate(string triggerName)
         {
-            if (itemActionInProgress) return;
+            if (itemActionInProgress) return false;
 
             itemActionInProgress = true;
             this.animator.SetTrigger(triggerName);
+            return true;
         }
 
         public void UseItem(InputValues inputValues)
         {
-            if (this.heldItem == null) return;
+            if (Time.timeScale == 0f || this.heldItem == null) return;
 
             this.heldItem.itemData.Use(this.heldItemGameobject.GetComponent<HeldItem>(), inputValues.pressed);
         }

@@ -13,6 +13,7 @@ namespace TM.Items
             if (!pressed) return;
             if (heldItem.itemData is FoodData foodData)
             { // essaie de cast l'item en drinkData
+                heldItem.player.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerSteakEat);
                 heldItem.Animate(this.animationTrigger);
             }
             else
@@ -24,6 +25,7 @@ namespace TM.Items
         {
             if (heldItem.itemData is FoodData foodData)
             {
+
                 PlayerInfo playerInfo = player.GetComponent<PlayerInfo>();
                 playerInfo.playerHunger += foodData.satietyAmmount;
                 Mathf.Clamp(0,100, playerInfo.playerHunger);    

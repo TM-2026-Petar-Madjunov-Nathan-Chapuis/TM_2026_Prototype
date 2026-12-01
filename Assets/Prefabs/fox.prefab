@@ -2025,6 +2025,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoxHealth
   health: 0
   foxDollPrefab: {fileID: 4994672848557695451, guid: 6a633348d341b9044acf9fd9043a09c7, type: 3}
+  foxMaterial: {fileID: 2100000, guid: cb6d8b6ea6a7e6d42a00aa067bb6aa29, type: 2}
+  foxHurtWindow: 0.5
 --- !u!82 &-5901167667862142395
 AudioSource:
   m_ObjectHideFlags: 0

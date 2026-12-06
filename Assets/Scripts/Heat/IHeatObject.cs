@@ -2,6 +2,6 @@ using UnityEngine;
 
 public interface IHeatObject
 {
-    float temp {get; }
+    float? temp {get; }
     GameObject gameObject {get; }
 }

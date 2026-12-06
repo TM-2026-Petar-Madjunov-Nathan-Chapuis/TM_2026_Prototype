@@ -25,7 +25,7 @@ public partial class TurnTowardsPlayerAction : Action
         direction.y = 0;//ignore the height difference. for now.
 
         Quaternion targetRot = Quaternion.LookRotation(direction);
-        Agent.Value.transform.rotation = Quaternion.RotateTowards(Agent.Value.transform.rotation, targetRot, 120f * Time.deltaTime); //smoothly rotate the agent at 120degress second.
+        Agent.Value.transform.rotation = Quaternion.RotateTowards(Agent.Value.transform.rotation, targetRot, 360f * Time.deltaTime); //smoothly rotate the agent at 360f second.
         
         if (Quaternion.Angle(Agent.Value.transform.rotation, targetRot) < 1f) return Status.Success; // close enough that its success
         return Status.Running;

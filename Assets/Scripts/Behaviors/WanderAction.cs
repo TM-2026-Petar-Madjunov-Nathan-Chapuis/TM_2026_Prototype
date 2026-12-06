@@ -25,8 +25,10 @@ public partial class WanderAction : Action
 
         if (NavMesh.SamplePosition(position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
         {
-            Agent.Value.GetComponent<NavMeshAgent>().SetDestination(hit.position);
-            Agent.Value.GetComponent<NavMeshAgent>().speed = Speed;
+            NavMeshAgent agent = Agent.Value.GetComponent<NavMeshAgent>();
+            agent.isStopped = false;
+            agent.SetDestination(hit.position);
+            agent.speed = Speed;
         }
         if (Agent.Value.GetComponent<NavMeshAgent>().remainingDistance < 5f) return Status.Running; //reroll if the position is too close.
         return Status.Success;

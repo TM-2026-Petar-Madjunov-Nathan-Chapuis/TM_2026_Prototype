@@ -6,21 +6,32 @@ using UnityEngine;
 public class PlayerHeatCalculation : MonoBehaviour
 {
     [SerializeField] private GameObject player;
-    private IHeatObject[] heatGeneratingObjects;
+    private readonly List<IHeatObject> heatGeneratingObjects = new List<IHeatObject>();
     [SerializeField] private float maxHeat;
 
     void Start()
     {
-        List<IHeatObject> list = new List<IHeatObject>();
         MonoBehaviour[] monoBehaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         foreach (MonoBehaviour monobehavior in monoBehaviours)
         {
-            if (monobehavior is IHeatObject iheat)
+            if (monobehavior is IHeatObject heatObject)
             {
-                list.Add(iheat);
+                RegisterHeatObject(heatObject);
             }
         }
-        heatGeneratingObjects = list.ToArray();
+    }
+
+    public void RegisterHeatObject(IHeatObject heatObject)
+    {
+        if (heatObject != null && !heatGeneratingObjects.Contains(heatObject))
+        {
+            heatGeneratingObjects.Add(heatObject);
+        }
+    }
+
+    public void UnregisterHeatObject(IHeatObject heatObject)
+    {
+        heatGeneratingObjects.Remove(heatObject);
     }
 
     public float CalculateAmbientHeat(float baseAmbientTemperature)
@@ -32,7 +43,10 @@ public class PlayerHeatCalculation : MonoBehaviour
         {
             Vector3 offset = heatObject.gameObject.transform.position - playerPos;
 
-            heat += heatObject.temp / (1f + offset.sqrMagnitude); //basically distance squared disatnce*distance
+            if (heatObject.temp != null)
+            {
+                heat += (float)heatObject.temp / (1f + offset.sqrMagnitude); //basically distance squared disatnce*distance      
+            }
         }
         heat = Math.Clamp(heat, 0, maxHeat);
         return baseAmbientTemperature + heat;

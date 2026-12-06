@@ -1566,6 +1566,30 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.71948534
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6945076
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -87.976
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076003843059800474, guid: c296237a977436b4095c1017c8252ae7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6100578067986614472, guid: c296237a977436b4095c1017c8252ae7, type: 3}
       propertyPath: m_Layer
       value: 7

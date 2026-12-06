@@ -21,6 +21,7 @@ public class FoxHealth : HealthManager
     }
     void Start()
     {
+        this.foxMaterial.SetColor("_BaseColor", new Color(1f, 1f, 1f));
         this.health = 100; 
     }
     void Update()

@@ -24,7 +24,7 @@ public class Campfire : MonoBehaviour, IInteractable, ISaveable, IHeatObject
 
     public string UID => "Campfire";
 
-    public float temp => GetTemperature();
+    public float? temp => GetTemperature();
 
     GameObject IHeatObject.gameObject => this.gameObject;
 

@@ -743,6 +743,7 @@ GameObject:
   m_Component:
   - component: {fileID: 486312476}
   - component: {fileID: 486312477}
+  - component: {fileID: 486312478}
   m_Layer: 0
   m_Name: DeathScreen
   m_TagString: Untagged
@@ -788,6 +789,21 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &486312478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486312475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116740168b593654c812aef95b005867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathScreenManger
+  uIDocument: {fileID: 486312477}
+  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  savingManager: {fileID: 673173265}
 --- !u!4 &516358018 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2837120709915039840, guid: 52e0e249ad366254ba74c2bf7a8497eb, type: 3}
@@ -4432,6 +4448,10 @@ PrefabInstance:
       propertyPath: m_CullingMask.m_Bits
       value: 1975
       objectReference: {fileID: 0}
+    - target: {fileID: 6722505856521853692, guid: 9857a62c2cc9cad4eb658bfe7a994531, type: 3}
+      propertyPath: deathScreenManager
+      value: 
+      objectReference: {fileID: 486312478}
     - target: {fileID: 7294967553918197612, guid: 9857a62c2cc9cad4eb658bfe7a994531, type: 3}
       propertyPath: playOnAwake
       value: 0

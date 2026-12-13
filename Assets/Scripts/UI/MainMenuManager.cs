@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Runtime.CompilerServices;
 using TM.Input;
 using TM.Misc;
@@ -183,6 +184,12 @@ public class MainMenuManager : MonoBehaviour
                 VisualElement saveFileImage = new VisualElement();
                 saveFileImage.AddToClassList("SaveFileImage");
 
+                byte[] bytes = File.ReadAllBytes(saveFileInfo.thumbnailPath); //way to load png into texture 2d
+                Texture2D texture = new Texture2D(2, 2);
+                texture.LoadImage(bytes);
+                saveFileImage.style.backgroundImage = new StyleBackground(texture);
+                saveFileImage.BringToFront();
+
                 VisualElement bottomBorder = new VisualElement();
                 bottomBorder.AddToClassList("SaveImageBottomLeftBorder");
 
@@ -207,7 +214,7 @@ public class MainMenuManager : MonoBehaviour
                         if (!renaming) return;
 
                         string newName = renameTextField.value.Trim();
-                        bool renameSucceeded = newName == file || SaveSlotManager.Instance.renameSaveFile(file, newName);
+                        bool renameSucceeded = newName == file || SaveSlotManager.Instance.RenameSaveFile(file, newName);
                         ExitRenaming();
 
                         if (!renameSucceeded)
@@ -260,8 +267,8 @@ public class MainMenuManager : MonoBehaviour
                 background.Add(deleteButton);
                 background.Add(date);
 
-                saveFile.Add(saveFileImage);
                 saveFile.Add(background);
+                saveFile.Add(saveFileImage);
                 saveFile.Add(hiddenButton);
 
                 LoadFileList.Add(saveFile);
@@ -325,6 +332,11 @@ public class MainMenuManager : MonoBehaviour
             LastTimeDateValue.text = saveFileInfo.lastSavedAtUtc.ToString();
             FirstTimeDateValue.text = saveFileInfo.createdAtUtc.ToString();
             TimePlayedValue.text = FormatPlayTime(saveFileInfo.totalPlaySeconds);
+            
+            byte[] bytes = File.ReadAllBytes(saveFileInfo.thumbnailPath); //way to load png into texture 2d
+            Texture2D texture = new Texture2D(2, 2);
+            texture.LoadImage(bytes);
+            SaveImage.style.backgroundImage = new StyleBackground(texture);
         }
         else
         {
@@ -387,7 +399,7 @@ public class MainMenuManager : MonoBehaviour
                 string newName = renameTextField.value.Trim();
                 if (renaming && newName != filename)
                 {
-                    bool renamingWorked = SaveSlotManager.Instance.renameSaveFile(filename, newName);
+                    bool renamingWorked = SaveSlotManager.Instance.RenameSaveFile(filename, newName);
                     ExitRenaming();
 
                     if (!renamingWorked)

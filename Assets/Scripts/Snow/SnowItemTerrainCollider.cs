@@ -37,6 +37,21 @@ public class SnowTerrainCollider : MonoBehaviour
             terrainData.alphamapWidth,
             terrainData.alphamapHeight
         );
+        int holesResolution = terrainData.holesResolution; 
+        bool[,] holes = terrainData.GetHoles(0, 0, holesResolution, holesResolution); //get for the real terrrain all the holes
+        bool[,] colliderHoleCells = new bool[resolution, resolution]; //will decide if the triangle of the cell are getting drawn or not
+        for (int y = 0; y < holesResolution; y++)
+        {
+            for (int x = 0; x < holesResolution; x++)
+            {
+                if (!holes[y, x]) //loop through, and if there is a hole, register it in the bools.
+                {
+                    int colliderX = Mathf.Min(x * resolution / holesResolution, resolution - 1);
+                    int colliderY = Mathf.Min(y * resolution / holesResolution, resolution - 1);
+                    colliderHoleCells[colliderY, colliderX] = true;
+                }
+            }
+        }
 
         for (int y = 0; y < resolution + 1; y++)
         {
@@ -74,6 +89,10 @@ public class SnowTerrainCollider : MonoBehaviour
         }
 
         newMesh.vertices = vertices;
+        if (triangleCount != triangles.Length)
+        {
+            System.Array.Resize(ref triangles, triangleCount);
+        }
         newMesh.triangles = triangles;
 
         Vector3[] normals = new Vector3[vertices.Length];
@@ -85,4 +104,5 @@ public class SnowTerrainCollider : MonoBehaviour
         newMesh.name = "TerrainItemCollider";
         return newMesh;
     }
+
 }

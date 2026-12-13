@@ -160,7 +160,7 @@ public class PauseMenuManager : MonoBehaviour, ISaveable
     }
     void SaveAction(ClickEvent clickEvent)
     {
-        savingManager.Save();
+        StartCoroutine(savingManager.Save());
         Debug.Log("saved succesfully");
     }
     void LoadAction(ClickEvent clickEvent) //temporary button
@@ -170,7 +170,7 @@ public class PauseMenuManager : MonoBehaviour, ISaveable
     }
     void SaveAndQuitToMainMenuAction(ClickEvent clickEvent)
     {
-        savingManager.Save();
+        StartCoroutine(savingManager.Save());
         SceneManager.LoadScene(0);
     }
     void QuitGameAction(ClickEvent clickEvent)

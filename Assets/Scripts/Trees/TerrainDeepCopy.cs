@@ -41,6 +41,7 @@ public class TerrainDataCloner
 
         dup.SetAlphamaps(0, 0, original.GetAlphamaps(0, 0, original.alphamapWidth, original.alphamapHeight));
         dup.SetHeights(0, 0, original.GetHeights(0, 0, original.heightmapResolution, original.heightmapResolution));
+        dup.SetHoles(0, 0, original.GetHoles(0, 0, original.holesResolution, original.holesResolution));
 
         for (int n = 0; n < original.detailPrototypes.Length; n++)
         {

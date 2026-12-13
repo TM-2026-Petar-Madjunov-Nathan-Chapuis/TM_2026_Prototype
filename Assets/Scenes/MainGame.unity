@@ -3962,6 +3962,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6460884709518122402, guid: ba06c9814473ffe4586b5fd117a5354f, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1892611301}
+    - target: {fileID: 6460884709518122402, guid: ba06c9814473ffe4586b5fd117a5354f, type: 3}
+      propertyPath: thumbnailWidth
+      value: 640
+      objectReference: {fileID: 0}
+    - target: {fileID: 6460884709518122402, guid: ba06c9814473ffe4586b5fd117a5354f, type: 3}
+      propertyPath: thumbnailHeight
+      value: 360
+      objectReference: {fileID: 0}
     - target: {fileID: 7283046330811827879, guid: ba06c9814473ffe4586b5fd117a5354f, type: 3}
       propertyPath: <maxItemWidth>k__BackingField
       value: 65

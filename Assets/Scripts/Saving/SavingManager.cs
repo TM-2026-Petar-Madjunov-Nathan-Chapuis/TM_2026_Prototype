@@ -5,13 +5,18 @@ using System.IO;
 using UnityEngine;
 using Newtonsoft.Json;
 using System.IO.Enumeration;
+using TM.Player;
 
 namespace TM.Saving
 {
     public class SavingManager : MonoBehaviour
     {
+        public int thumbnailWidth;
+        public int thumbnailHeight;
+        public PlayerCamera playerCamera;
         private float timer;
         private float lastPlayTimeCheckpoint;
+        private bool isSaving;
         private IEnumerator Start() //this lets all the start() and awake() run to init the values, then loads the file the scene was loaded with. (ienumerator == definition of couri)
         {
             yield return null; //coroutine that wait for the next frame.
@@ -29,12 +34,17 @@ namespace TM.Saving
             if(timer > 120 && File.Exists(Path.Combine(Application.persistentDataPath, SaveSlotManager.Instance.CurrentSaveFile + ".json")))
             {
                 timer = 0;
-                this.Save();
+                StartCoroutine(this.Save());
             }
         }
 
-        public void Save()
+        public IEnumerator Save()
         {
+            if (isSaving) //need to prevent conccurent saving cause its bad
+                yield break;
+
+            isSaving = true;
+
             string path = Path.Combine(Application.persistentDataPath, SaveSlotManager.Instance.CurrentSaveFile + ".json");
             SaveFile saveFile = JsonConvert.DeserializeObject<SaveFile>(File.ReadAllText(path)); //gets the total time and created time.
             MonoBehaviour[] monobehaviours = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -61,10 +71,16 @@ namespace TM.Saving
 
             saveFile.lastSavedAtUtc = nowUtc;
 
-        
+            
+            string thumbnailPath = Path.Combine(Application.persistentDataPath, SaveSlotManager.Instance.CurrentSaveFile + "_thumbnail.png");
+            yield return StartCoroutine(CameraSaveCapture.CameraCapture(thumbnailWidth, thumbnailHeight, playerCamera.isFirstPerson ? playerCamera.firstPerson : playerCamera.thirdPerson, thumbnailPath));
+            saveFile.thumbnailPath = thumbnailPath;
+
             string json = JsonConvert.SerializeObject(saveFile);
             File.WriteAllText(path, json);
             Debug.Log("Game saved at " + path);
+
+            isSaving = false;
         }
         public void Load()
         {

@@ -10,6 +10,7 @@ namespace TM.Saving
         public DateTime createdAtUtc;
         public DateTime lastSavedAtUtc;
         public double totalPlaySeconds;
+        public string thumbnailPath;
     }
     [System.Serializable]
     public class SaveData

@@ -14,6 +14,7 @@ Shader "Custom/DeformationTesselation"
         _SnowGreenForce ("Snow green force", Float) = 0
         [Header(Terrain)]
         _TerrainTexture ("Terrain Texture", 2D) = "white" {}
+        [HideInInspector] _TerrainHolesTexture ("Terrain Holes", 2D) = "white" {}
         _TerrainPos ("Terrain Pos", Vector) = (0,0,0,0)
         _TerrainSize ("Terrain Size", Vector) = (0,0,0,0)
         _HeightMapMaxHeight ("Terrain Heightmap max height", Float) = 0
@@ -80,6 +81,9 @@ Shader "Custom/DeformationTesselation"
 
             TEXTURE2D(_TerrainTexture);
             SAMPLER(sampler_TerrainTexture);
+
+            TEXTURE2D(_TerrainHolesTexture);
+            SAMPLER(sampler_TerrainHolesTexture);
 
             TEXTURE2D(_Albedo);
             SAMPLER(sampler_Albedo);
@@ -330,6 +334,9 @@ Shader "Custom/DeformationTesselation"
             {
                 //this removes the vertices from showing on the screen when the mask is below the threshold of 0.0001
                 float2 terrainUV = CalcTerrainUVFromWorld(IN.positionWS);
+                float holesMask = SAMPLE_TEXTURE2D_LOD(_TerrainHolesTexture, sampler_TerrainHolesTexture, terrainUV, 0).r;
+                clip(holesMask - 0.5);
+
                 float snowMask = SAMPLE_TEXTURE2D_LOD(_TerrainTexture, sampler_TerrainTexture, terrainUV, 0).g;
                 //stop the vertex from rendering at all
                 clip(snowMask - 0.001);

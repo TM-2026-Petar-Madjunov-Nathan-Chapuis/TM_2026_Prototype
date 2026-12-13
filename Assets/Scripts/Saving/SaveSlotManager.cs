@@ -31,7 +31,7 @@ namespace TM.Saving
             CurrentSaveFile = fileName;
             SceneManager.LoadScene(1);
         }
-        public bool renameSaveFile(string originalName, string newName)
+        public bool RenameSaveFile(string originalName, string newName)
         {
             if (string.IsNullOrWhiteSpace(newName)) return false;
 
@@ -39,9 +39,18 @@ namespace TM.Saving
             {
                 if (newName.Contains(invalidCharacter)) return false;
             }
-
+            
+            //SAVE FILE ITSELF 
             string oldPath = Path.Combine(Application.persistentDataPath, originalName + ".json");
             string newPath = Path.Combine(Application.persistentDataPath, newName + ".json");
+
+            if (!File.Exists(oldPath) || File.Exists(newPath)) return false;
+
+            File.Move(oldPath, newPath);
+
+            //IMAGE
+            oldPath = Path.Combine(Application.persistentDataPath, originalName + "._thumbnail.png");
+            newPath = Path.Combine(Application.persistentDataPath, newName + "._thumbnail.png");
 
             if (!File.Exists(oldPath) || File.Exists(newPath)) return false;
 
@@ -51,8 +60,10 @@ namespace TM.Saving
         public void DeleteSaveFile(string fileName)
         {
             string path = Path.Combine(Application.persistentDataPath, fileName + ".json");
+            string thumbnailPath = Path.Combine(Application.persistentDataPath, fileName + "_thumbnail.png");
 
             if (File.Exists(path)) File.Delete(path);
+            if (File.Exists(thumbnailPath)) File.Delete(thumbnailPath);
 
             if (CurrentSaveFile == fileName) CurrentSaveFile = null;
         }

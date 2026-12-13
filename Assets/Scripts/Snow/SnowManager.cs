@@ -152,6 +152,7 @@ public class SnowTerrain : MonoBehaviour
             this.textureInfos = SetRenderTextures(closestTerrains);
             UpdateChunkMaterials();
         }
+
     }
 
     private Terrain[] GetClosestTerrains() //gets the 4 closest terrains
@@ -181,15 +182,19 @@ public class SnowTerrain : MonoBehaviour
             {
                 case 0:
                     this.snowMaterial.SetVector("_TerrainPos", terrainPos);
+                    this.snowMaterial.SetTexture("_TerrainHolesTexture", closestTerrains[i].terrainData.holesTexture);
                     break;
                 case 1:
                     this.mat1.SetVector("_TerrainPos", terrainPos);
+                    this.mat1.SetTexture("_TerrainHolesTexture", closestTerrains[i].terrainData.holesTexture);
                     break;
                 case 2:
                     this.mat2.SetVector("_TerrainPos", terrainPos);
+                    this.mat2.SetTexture("_TerrainHolesTexture", closestTerrains[i].terrainData.holesTexture);
                     break;
                 case 3:
                     this.mat3.SetVector("_TerrainPos", terrainPos);
+                    this.mat3.SetTexture("_TerrainHolesTexture", closestTerrains[i].terrainData.holesTexture);
                     break;
                 default: throw new ArgumentException();
             }

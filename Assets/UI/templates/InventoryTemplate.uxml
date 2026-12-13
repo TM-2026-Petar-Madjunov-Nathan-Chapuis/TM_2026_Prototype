@@ -6,25 +6,9 @@
             <ui:Label text="EQUIPMENT" name="EquipmentLabel" class="inventory__equipment-label font-light font-size-very-large"/>
             <ui:Label text="&lt;u&gt;ItemWheel" name="ItemWheelLabel" class="inventory__item-wheel-label font-medium font-size-medium"/>
             <ui:VisualElement name="ItemWheelHolder" class="inventory__item-wheel-holder"/>
-            <ui:Label text="&lt;u&gt;Armor" name="ArmorLabel" class="inventory__armor-label font-medium font-size-medium"/>
+            <ui:Label text="&lt;u&gt;View" name="ArmorLabel" class="inventory__armor-label font-medium font-size-medium"/>
             <ui:VisualElement name="PlayerViewAndArmorSlots" class="inventory__player-view-and-armor-slots">
-                <ui:VisualElement name="LeftArmorSlotsHolder" class="inventory__left-armor-slots-holder">
-                    <ui:VisualElement name="LegArmorSlotHolder" class="inventory__armor-slot-holder-leg">
-                        <ui:VisualElement name="LegArmorSlot" class="inventory__armor-slot-leg"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="BootsArmorSlotHolder" class="inventory__armor-slot-holder-boots">
-                        <ui:VisualElement name="BootsArmorSlot" class="inventory__armor-slot-boots"/>
-                    </ui:VisualElement>
-                </ui:VisualElement>
                 <ui:VisualElement name="PlayerView" class="inventory__player-view"/>
-                <ui:VisualElement name="RightArmorSlotsHolder" class="inventory__right-armor-slots-holder">
-                    <ui:VisualElement name="HeadArmorSlotHolder" class="inventory__armor-slot-holder-head">
-                        <ui:VisualElement name="HeadArmorSlot" class="inventory__armor-slot-head"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="ChestArmorSlotHolder" class="inventory__armor-slot-holder-chest">
-                        <ui:VisualElement name="ChestArmorSlot" class="inventory__armor-slot-chest"/>
-                    </ui:VisualElement>
-                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="Main" class="inventory__main">

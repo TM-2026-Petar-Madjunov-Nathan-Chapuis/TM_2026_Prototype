@@ -28,11 +28,14 @@ namespace TM.Player
         public float playerMaximumMetabolismWork = 20f;
         public float playerBaseMetabolismwork = 8f; //Constante //le metabolisme produit par le corp quoi qu'il arrive
 
+        [SerializeField] private DeathScreenManager deathScreenManager;
+
         public string UID => "PlayerInfos";
 
         void Start()
         {
-            this.health = 100;
+            //this.health = 100;
+            TakeDamage(0,"Who knows"); // to see if the player isnt already dead
         }
 
         public override void TakeDamage(float ammount, string source)
@@ -54,7 +57,8 @@ namespace TM.Player
 
         protected override void Die(string source)
         {
-            Debug.Log("player died by " + source); 
+            Debug.Log("player died by " + source);
+            deathScreenManager.DisplayDeathScreen(source);
             this.health = 100;//for now just restore health
         }
 

@@ -33,9 +33,8 @@ public class DeathScreenManager : MonoBehaviour
 
     }
 
-    public void DisplayDeathScreen(string meurtrier = "???")
+    public void DisplayDeathScreen(string murder = "???")
     {   
-        Debug.Log("here");
         if(DeathScreenIsVisible == false)
         {
             DeathScreenBackground.style.display = DisplayStyle.Flex;

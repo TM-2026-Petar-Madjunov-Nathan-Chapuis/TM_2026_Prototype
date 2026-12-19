@@ -29,6 +29,7 @@ namespace TM.Player
         public float playerBaseMetabolismwork = 8f; //Constante //le metabolisme produit par le corp quoi qu'il arrive
 
         [SerializeField] private DeathScreenManager deathScreenManager;
+        [SerializeField] private DamagesTakenHUD damagesTakenHUD;
 
         public string UID => "PlayerInfos";
 
@@ -42,9 +43,23 @@ namespace TM.Player
         {
             Debug.Log("Player took damage : " + ammount + " by " + source);
             this.health -= ammount;
-            if (this.health < 0)
+
+            
+            if (this.health <= 0)
             {
                 this.Die(source);
+            }
+                
+            else if(ammount > 5)//or use : source is not ("Hunger" or "Thirst" or "Hypothermia" or "Hyperthermia" or "Who knows")
+            {
+                if(this.health >= 50)
+                {
+                    damagesTakenHUD.DisplayDamagesTakenHUD(40, 0);
+                }
+                else // -infini to 49.9
+                {
+                    damagesTakenHUD.DisplayDamagesTakenHUD(40,  (int)(50f - this.health));
+                }
             }
         }
 

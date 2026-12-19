@@ -1,5 +1,7 @@
 using TM.Player;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.VFX;
 
 public class Weather : MonoBehaviour
 {
@@ -11,8 +13,30 @@ public class Weather : MonoBehaviour
     public float weatherChangeTimer;
     public Material clear;
     public Material whiteDay;
-    public ParticleSystem particleSystem;
+    public VisualEffect snowVFX;
+    public VisualEffect fogVFX;
+    public AudioSource audioSource;
+    public AudioSource instantSource;
+    public UniversalRenderPipelineAsset asset;
+    public Light sun;
+    private float orinigalShadowDistance;
     private float timer = 0f;
+    private float gustsTimer = 0f;
+
+    void Awake()
+    {
+        orinigalShadowDistance = asset.shadowDistance;
+    }
+
+    private void Start()
+    {
+        ChangeWeather();
+    }
+
+    void OnDisable()
+    {
+        asset.shadowDistance = orinigalShadowDistance;
+    }
 
     private void Update()
     {
@@ -22,6 +46,15 @@ public class Weather : MonoBehaviour
             ChangeWeather();
             timer = 0f;
             Debug.Log("weather changed");
+        }
+        if (this.weatherState == WeatherState.Snowing || this.weatherState == WeatherState.SnowStorm)
+        {
+            gustsTimer += Time.deltaTime;
+            if (gustsTimer > 20 && Random.Range(0, 1) > 0.92f)
+            {
+                this.gustsTimer = 0;
+                instantSource.PlayOneShot(Random.Range(0, 1f) < 0.5f ? SoundsManager.Instance.wind1 : SoundsManager.Instance.wind2);
+            }            
         }
     }
     private void ChangeWeather()
@@ -45,14 +78,77 @@ public class Weather : MonoBehaviour
     }
     private void ApplyWeather()
     {
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.sun = sun;
+        RenderSettings.ambientLight = new Color(230f / 255f, 249f / 255f, 249f / 255f, 1f); //its hdr color so need those division.
+        sun.shadowStrength = 0.2f;
+        RenderSettings.reflectionBounces = 5;
+        RenderSettings.fog = false;
+        fogVFX.SetFloat("spawnRate", 100);
+        asset.shadowDistance = 10;
+
         if (this.weatherState == WeatherState.Clear)
         {
             RenderSettings.skybox = clear;
+            snowVFX.SetInt("SpawnRate", 0);
+            audioSource.clip = SoundsManager.Instance.normalWind;
+
+            sun.intensity = 2;
+            sun.bounceIntensity = 1f;
+            sun.shadowStrength = 1f;
+            sun.colorTemperature = 5000;
+
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Skybox;
+            RenderSettings.reflectionBounces = 1;
+            fogVFX.SetFloat("spawnRate", 0);
+
+            asset.shadowDistance = orinigalShadowDistance;
         }
-        else  
+        else if (this.weatherState == WeatherState.WhiteDay)
         {
             RenderSettings.skybox = whiteDay;
+            snowVFX.SetInt("SpawnRate", 2000);
+            snowVFX.SetFloat("MinSize", 0.02f);
+            snowVFX.SetFloat("TurbIntensity", 0.8f);
+            snowVFX.SetFloat("Gravity", -1.5f);
+            snowVFX.SetFloat("Drag", 1);
+            snowVFX.SetFloat("MaxSize", 0.04f);
+            audioSource.clip = SoundsManager.Instance.normalWind;
+            sun.intensity = 1f;
+            sun.bounceIntensity = 5f;
+            sun.colorTemperature = 6000;
+
         }
+        else if (this.weatherState == WeatherState.Snowing)
+        {
+            RenderSettings.skybox = whiteDay;
+            snowVFX.SetInt("SpawnRate", 6000);
+            snowVFX.SetFloat("MinSize", 0.04f);
+            snowVFX.SetFloat("TurbIntensity", 0.8f);
+            snowVFX.SetFloat("Gravity", -1.5f);
+            snowVFX.SetFloat("Drag", 1);
+            snowVFX.SetFloat("MaxSize", 0.08f);
+            audioSource.clip = SoundsManager.Instance.snowWind;
+            sun.intensity = 1f;
+            sun.bounceIntensity = 5f;
+            sun.colorTemperature = 6000;
+        }
+        else if (this.weatherState == WeatherState.SnowStorm)
+        {
+            RenderSettings.skybox = whiteDay;
+            snowVFX.SetInt("SpawnRate", 10000);
+            snowVFX.SetFloat("MinSize", 0.05f);
+            snowVFX.SetFloat("TurbIntensity", 3f);
+            snowVFX.SetFloat("Gravity", -10f);
+            snowVFX.SetFloat("Drag", 2.5f);
+            snowVFX.SetFloat("MaxSize", 0.1f);
+            audioSource.clip = SoundsManager.Instance.snowStormWind;
+            sun.intensity = 1f;
+            sun.bounceIntensity = 2.5f;
+            sun.colorTemperature = 6000;
+        }
+        audioSource.Play();
+        fogVFX.Reinit();
     }
 }
 public enum WeatherState

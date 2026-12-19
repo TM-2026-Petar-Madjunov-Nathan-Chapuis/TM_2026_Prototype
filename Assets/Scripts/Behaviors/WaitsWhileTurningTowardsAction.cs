@@ -43,10 +43,16 @@ public partial class WaitsWhileTurningTowardsAction : Action
 
         if((Target.Value.transform.position - Agent.Value.transform.position).sqrMagnitude <= Range.Value * Range.Value)
         {
-            Aggressive.Value = true;
+            if (!Aggressive.Value)
+            {
+                Aggressive.Value = true;
+                Agent.Value.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.bearAggroSound);
+            }
+
             return Status.Success;
         }
 
+        time += Time.deltaTime;
         if (time > Seconds.Value) return Status.Success;
         return Status.Running;
     }

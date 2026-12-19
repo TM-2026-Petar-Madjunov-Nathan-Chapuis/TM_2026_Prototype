@@ -40,7 +40,6 @@ namespace TM.Player
 
         public override void TakeDamage(float ammount, string source)
         {
-            Debug.Log("Player took damage : " + ammount + " by " + source);
             this.health -= ammount;
             if (this.health < 0)
             {
@@ -58,6 +57,7 @@ namespace TM.Player
         protected override void Die(string source)
         {
             Debug.Log("player died by " + source);
+            this.gameObject.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.playerDeath);
             deathScreenManager.DisplayDeathScreen(source);
             this.health = 100;//for now just restore health
         }

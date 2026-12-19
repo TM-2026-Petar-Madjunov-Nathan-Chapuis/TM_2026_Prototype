@@ -1,4 +1,6 @@
 using System;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BearCombat : MonoBehaviour
@@ -20,6 +22,11 @@ public class BearCombat : MonoBehaviour
     {
         if (this.currentTarget.TryGetComponent<HealthManager>(out HealthManager manager))
         {
+            if (manager.TryGetComponent(out AudioSource source))
+            {
+                bool i = UnityEngine.Random.Range(0, 1) < 0.5f;
+                source.PlayOneShot(i ? SoundsManager.Instance.playerHit1 : SoundsManager.Instance.playerHit2);
+            }
             manager.TakeDamage(BearAttackDamage, "The angry bear");
             return;
         }

@@ -20,10 +20,10 @@ namespace TM.Inventory.UI
         private ProgressBar weightBar;
         private VisualElement weightBarHolder;
         private VisualElement dropItemIcon;
-        private VisualElement headArmorSlot;
-        private VisualElement chestArmorSlot;
-        private VisualElement legArmorSlot;
-        private VisualElement bootsArmorSlot;
+        // private VisualElement headArmorSlot;
+        // private VisualElement chestArmorSlot;
+        // private VisualElement legArmorSlot;
+        // private VisualElement bootsArmorSlot;
         private VisualElement itemWheelHolder;
         private Dictionary<Vector2, Vector2Int> allParentToIndexPositions;
         private int switchFrameTime;
@@ -58,10 +58,10 @@ namespace TM.Inventory.UI
             dropItemIcon = this.root.Q<VisualElement>("DropItemIcon");
             itemMain = this.root.Q<VisualElement>("Main");
             playerView = this.root.Q<VisualElement>("PlayerView");
-            headArmorSlot = this.root.Q<VisualElement>("HeadArmorSlot");
-            chestArmorSlot = this.root.Q<VisualElement>("ChestArmorSlot");
-            legArmorSlot = this.root.Q<VisualElement>("LegArmorSlot");
-            bootsArmorSlot = this.root.Q<VisualElement>("BootsArmorSlot");
+            //headArmorSlot = this.root.Q<VisualElement>("HeadArmorSlot");
+            //chestArmorSlot = this.root.Q<VisualElement>("ChestArmorSlot");
+            //legArmorSlot = this.root.Q<VisualElement>("LegArmorSlot");
+            //bootsArmorSlot = this.root.Q<VisualElement>("BootsArmorSlot");
             itemWheelHolder = this.root.Q<VisualElement>("ItemWheelHolder");
             allParentToIndexPositions = InventoryManagerHelper.AllParentToIndexPositions(this.inventoryManager);
             inventoryPlayerViewManager = GameObject.FindAnyObjectByType<PlayerViewManager>();
@@ -81,7 +81,7 @@ namespace TM.Inventory.UI
             itemGrid.Clear();
             itemLayer.Clear();
             Grid();
-            EquipementSlots();
+            //EquipementSlots();
             FillItems();
             allParentToIndexPositions = InventoryManagerHelper.AllParentToIndexPositions(this.inventoryManager);
         }
@@ -98,17 +98,17 @@ namespace TM.Inventory.UI
         {
 
         }
-        private void EquipementSlots()
-        {
-            this.headArmorSlot.style.width = this.inventoryManager.cellSize;
-            this.headArmorSlot.style.height = this.inventoryManager.cellSize;
-            this.chestArmorSlot.style.height = this.inventoryManager.cellSize;
-            this.chestArmorSlot.style.width = this.inventoryManager.cellSize;
-            this.legArmorSlot.style.width = this.inventoryManager.cellSize;
-            this.legArmorSlot.style.height = this.inventoryManager.cellSize;
-            this.bootsArmorSlot.style.height = this.inventoryManager.cellSize;
-            this.bootsArmorSlot.style.width = this.inventoryManager.cellSize;
-        }
+        // private void EquipementSlots()
+        // {
+        //     this.headArmorSlot.style.width = this.inventoryManager.cellSize;
+        //     this.headArmorSlot.style.height = this.inventoryManager.cellSize;
+        //     this.chestArmorSlot.style.height = this.inventoryManager.cellSize;
+        //     this.chestArmorSlot.style.width = this.inventoryManager.cellSize;
+        //     this.legArmorSlot.style.width = this.inventoryManager.cellSize;
+        //     this.legArmorSlot.style.height = this.inventoryManager.cellSize;
+        //     this.bootsArmorSlot.style.height = this.inventoryManager.cellSize;
+        //     this.bootsArmorSlot.style.width = this.inventoryManager.cellSize;
+        // }
         private void Grid()
         {
             float height = this.itemGrid.parent.resolvedStyle.height - this.inventoryManager.cellPosMargin * 2;

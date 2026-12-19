@@ -184,10 +184,13 @@ public class MainMenuManager : MonoBehaviour
                 VisualElement saveFileImage = new VisualElement();
                 saveFileImage.AddToClassList("SaveFileImage");
 
-                byte[] bytes = File.ReadAllBytes(saveFileInfo.thumbnailPath); //way to load png into texture 2d
-                Texture2D texture = new Texture2D(2, 2);
-                texture.LoadImage(bytes);
-                saveFileImage.style.backgroundImage = new StyleBackground(texture);
+                if (!string.IsNullOrEmpty(saveFileInfo.thumbnailPath) && File.Exists(saveFileInfo.thumbnailPath))
+                {
+                    byte[] bytes = File.ReadAllBytes(saveFileInfo.thumbnailPath); //way to load png into texture 2d
+                    Texture2D texture = new Texture2D(2, 2);
+                    texture.LoadImage(bytes);
+                    saveFileImage.style.backgroundImage = new StyleBackground(texture);
+                }
                 saveFileImage.BringToFront();
 
                 VisualElement bottomBorder = new VisualElement();

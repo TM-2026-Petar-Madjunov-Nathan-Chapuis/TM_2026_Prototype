@@ -12,10 +12,15 @@ public class SoundsManager : MonoBehaviour
     public AudioClip RockStep2;
     public AudioClip RockStep3;
     public AudioClip RockStep4;
-
+    [Header("Fox Sounds")]
+    public AudioClip bearAggroSound;//-> player hit
     [Header("Fox Sounds")]
     public AudioClip foxHitSound;//-> player hit
     public AudioClip foxRunSqueak;//Squeaky Toy 3 ???
+    [Header("Ambience Sounds")]
+    public AudioClip normalWind;
+    public AudioClip snowWind;
+    public AudioClip snowStormWind;
     [Header("Environement Sounds")]
     public AudioClip treeFall;//Tree Falling 1
     public AudioClip fireBurning;//Fire Crackle 1
@@ -24,6 +29,9 @@ public class SoundsManager : MonoBehaviour
     public AudioClip wind2;
     //Wind Spell 1 / Wind Spell 3 (for wind)
     [Header("Player Sounds")]
+    public AudioClip playerHit1;
+    public AudioClip playerHit2;
+    public AudioClip playerDeath;
     public AudioClip playerPlaceLog;//Shield Block 3 (for place smth in general ???)
     public AudioClip playerSnowStep;//Footsteps in Snow 2
     public AudioClip playerRockStep;//Footsteps on Gravel 2 or Footsteps on Gravel 3
@@ -73,10 +81,5 @@ public class SoundsManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject); //must persist through scenes.
-    }
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 }

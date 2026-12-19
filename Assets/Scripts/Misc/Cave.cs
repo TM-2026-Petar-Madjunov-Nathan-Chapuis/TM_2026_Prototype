@@ -5,9 +5,12 @@ public class Cave : MonoBehaviour
 {
     public GameObject player;
     private PlayerController playerController;
+    private Weather weather;
 
     private void Start()
     {
+        weather = FindAnyObjectByType<Weather>();
+
         if (player != null)
         {
             playerController = player.GetComponent<PlayerController>();
@@ -19,6 +22,7 @@ public class Cave : MonoBehaviour
         if (other.gameObject == player && playerController != null)
         {
             playerController.isInCave = true;
+            weather?.SetPlayerInCave(true);
         }
     }
 
@@ -27,6 +31,7 @@ public class Cave : MonoBehaviour
         if (other.gameObject == player && playerController != null)
         {
             playerController.isInCave = false;
+            weather?.SetPlayerInCave(false);
         }
     }
 }

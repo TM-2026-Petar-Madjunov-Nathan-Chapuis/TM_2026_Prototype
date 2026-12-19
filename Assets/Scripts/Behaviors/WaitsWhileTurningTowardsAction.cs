@@ -16,11 +16,18 @@ public partial class WaitsWhileTurningTowardsAction : Action
     [SerializeReference] public BlackboardVariable<float> Range;
 
     private float time;
+    private BearSensor bearSensor;
 
     protected override Status OnStart()
     {
         if (Agent.Value == null || Target.Value == null)
             return Status.Failure;
+
+        if (!Agent.Value.TryGetComponent(out bearSensor))
+        {
+            Debug.LogError("BearSensor component is missing from the agent.");
+            return Status.Failure;
+        }
 
         time = 0f;
 
@@ -43,7 +50,7 @@ public partial class WaitsWhileTurningTowardsAction : Action
 
         if((Target.Value.transform.position - Agent.Value.transform.position).sqrMagnitude <= Range.Value * Range.Value)
         {
-            if (!Aggressive.Value)
+            if (!Aggressive.Value && bearSensor.IsPlayerWithinAggressiveMaxRadius())
             {
                 Aggressive.Value = true;
                 Agent.Value.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.bearAggroSound);

@@ -141,7 +141,7 @@ Material:
     - _NoiseScale: 0.02
     - _NormalScale: 100
     - _Occlusion: 0
-    - _ShowSnow: 0
+    - _ShowSnow: 1
     - _Smoothness: 0.24
     - _Smoothness0: 1
     - _Smoothness1: 1

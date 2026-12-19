@@ -40,11 +40,21 @@ public class BearSensor : MonoBehaviour
     private void UpdateSensors()
     {
         float distance = Vector3.Distance(player.transform.position, this.transform.position);
+        float distanceFromBasePosition = Vector3.Distance(player.transform.position, basePosition);
+        bool outsideAggressiveMaxRadius = distanceFromBasePosition > AggressiveMaxRadius;
+
         this.behaviorGraphAgent.SetVariableValue("CanSeePlayer",  CheckIfPlayerIsInSight(distance));
         this.behaviorGraphAgent.SetVariableValue("PlayerDistance", distance);
-        this.behaviorGraphAgent.SetVariableValue("DistanceFromBasePos", Vector3.Distance(player.transform.position, basePosition));
+        this.behaviorGraphAgent.SetVariableValue("DistanceFromBasePos", distanceFromBasePosition);
         this.behaviorGraphAgent.SetVariableValue("PlayerIsMoving", (bool)(player.GetComponent<CharacterController>().velocity.magnitude > 0.01f));
         this.behaviorGraphAgent.SetVariableValue("AttackRange", AttackRange);
+
+        if (outsideAggressiveMaxRadius) this.behaviorGraphAgent.SetVariableValue("IsAggressive", false);
+    }
+
+    public bool IsPlayerWithinAggressiveMaxRadius()
+    {
+        return Vector3.Distance(player.transform.position, basePosition) <= AggressiveMaxRadius;
     }
 
     public bool CheckIfPlayerIsInSight(float dis)

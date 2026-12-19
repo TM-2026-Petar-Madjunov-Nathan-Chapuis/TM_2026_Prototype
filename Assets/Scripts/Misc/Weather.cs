@@ -22,6 +22,8 @@ public class Weather : MonoBehaviour
     private float orinigalShadowDistance;
     private float timer = 0f;
     private float gustsTimer = 0f;
+    private int snowSpawnRate;
+    private bool playerIsInCave;
 
     void Awake()
     {
@@ -76,6 +78,25 @@ public class Weather : MonoBehaviour
 
         this.ApplyWeather();
     }
+
+    public void SetPlayerInCave(bool isInCave)
+    {
+        if (playerIsInCave == isInCave)
+        {
+            return;
+        }
+
+        playerIsInCave = isInCave;
+        snowVFX.SetInt("SpawnRate", playerIsInCave ? 0 : snowSpawnRate);
+        snowVFX.Reinit();
+    }
+
+    private void SetSnowSpawnRate(int spawnRate)
+    {
+        snowSpawnRate = spawnRate;
+        snowVFX.SetInt("SpawnRate", playerIsInCave ? 0 : snowSpawnRate);
+    }
+
     private void ApplyWeather()
     {
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
@@ -90,7 +111,7 @@ public class Weather : MonoBehaviour
         if (this.weatherState == WeatherState.Clear)
         {
             RenderSettings.skybox = clear;
-            snowVFX.SetInt("SpawnRate", 0);
+            SetSnowSpawnRate(0);
             audioSource.clip = SoundsManager.Instance.normalWind;
 
             sun.intensity = 2;
@@ -107,7 +128,7 @@ public class Weather : MonoBehaviour
         else if (this.weatherState == WeatherState.WhiteDay)
         {
             RenderSettings.skybox = whiteDay;
-            snowVFX.SetInt("SpawnRate", 2000);
+            SetSnowSpawnRate(2000);
             snowVFX.SetFloat("MinSize", 0.02f);
             snowVFX.SetFloat("TurbIntensity", 0.8f);
             snowVFX.SetFloat("Gravity", -1.5f);
@@ -122,7 +143,7 @@ public class Weather : MonoBehaviour
         else if (this.weatherState == WeatherState.Snowing)
         {
             RenderSettings.skybox = whiteDay;
-            snowVFX.SetInt("SpawnRate", 6000);
+            SetSnowSpawnRate(6000);
             snowVFX.SetFloat("MinSize", 0.04f);
             snowVFX.SetFloat("TurbIntensity", 0.8f);
             snowVFX.SetFloat("Gravity", -1.5f);
@@ -136,7 +157,7 @@ public class Weather : MonoBehaviour
         else if (this.weatherState == WeatherState.SnowStorm)
         {
             RenderSettings.skybox = whiteDay;
-            snowVFX.SetInt("SpawnRate", 10000);
+            SetSnowSpawnRate(10000);
             snowVFX.SetFloat("MinSize", 0.05f);
             snowVFX.SetFloat("TurbIntensity", 3f);
             snowVFX.SetFloat("Gravity", -10f);

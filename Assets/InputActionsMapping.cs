@@ -208,6 +208,51 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeToWhiteDay"",
+                    ""type"": ""Button"",
+                    ""id"": ""463f2225-0178-41c4-b187-ef9cfdaa54df"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeToSnowing"",
+                    ""type"": ""Button"",
+                    ""id"": ""0d7f9ce5-42be-418d-998f-b6fb3d2a56cb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeToClearDay"",
+                    ""type"": ""Button"",
+                    ""id"": ""e6b9db85-d83f-4265-a3a6-7215b0ae0e9b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ChangeToSnowStorm"",
+                    ""type"": ""Button"",
+                    ""id"": ""d9f370bb-897f-4bda-8443-834ab09a0c96"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ToggleLeaves"",
+                    ""type"": ""Button"",
+                    ""id"": ""7b865b94-19c9-44cf-94c1-6d7be43952a6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -626,6 +671,61 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OpenPauseMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""98428c7a-54df-4557-93d5-71cd9afc4561"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeToWhiteDay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""11ec0da1-dc07-4b09-9794-d2f7d92d5d44"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeToSnowing"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""83b236f9-ac8d-4d8c-b626-8375878088fb"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeToClearDay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4c8394a4-10b7-4c7a-88aa-2952d0b7aa1a"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ChangeToSnowStorm"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""39f5a3f6-1d73-4c47-8a84-09ae6d176d09"",
+                    ""path"": ""<Keyboard>/5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleLeaves"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1226,6 +1326,11 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
         m_Player_OpenInventory = m_Player.FindAction("OpenInventory", throwIfNotFound: true);
         m_Player_ItemWheel = m_Player.FindAction("ItemWheel", throwIfNotFound: true);
         m_Player_OpenPauseMenu = m_Player.FindAction("OpenPauseMenu", throwIfNotFound: true);
+        m_Player_ChangeToWhiteDay = m_Player.FindAction("ChangeToWhiteDay", throwIfNotFound: true);
+        m_Player_ChangeToSnowing = m_Player.FindAction("ChangeToSnowing", throwIfNotFound: true);
+        m_Player_ChangeToClearDay = m_Player.FindAction("ChangeToClearDay", throwIfNotFound: true);
+        m_Player_ChangeToSnowStorm = m_Player.FindAction("ChangeToSnowStorm", throwIfNotFound: true);
+        m_Player_ToggleLeaves = m_Player.FindAction("ToggleLeaves", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1332,6 +1437,11 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_OpenInventory;
     private readonly InputAction m_Player_ItemWheel;
     private readonly InputAction m_Player_OpenPauseMenu;
+    private readonly InputAction m_Player_ChangeToWhiteDay;
+    private readonly InputAction m_Player_ChangeToSnowing;
+    private readonly InputAction m_Player_ChangeToClearDay;
+    private readonly InputAction m_Player_ChangeToSnowStorm;
+    private readonly InputAction m_Player_ToggleLeaves;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1395,6 +1505,26 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/OpenPauseMenu".
         /// </summary>
         public InputAction @OpenPauseMenu => m_Wrapper.m_Player_OpenPauseMenu;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ChangeToWhiteDay".
+        /// </summary>
+        public InputAction @ChangeToWhiteDay => m_Wrapper.m_Player_ChangeToWhiteDay;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ChangeToSnowing".
+        /// </summary>
+        public InputAction @ChangeToSnowing => m_Wrapper.m_Player_ChangeToSnowing;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ChangeToClearDay".
+        /// </summary>
+        public InputAction @ChangeToClearDay => m_Wrapper.m_Player_ChangeToClearDay;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ChangeToSnowStorm".
+        /// </summary>
+        public InputAction @ChangeToSnowStorm => m_Wrapper.m_Player_ChangeToSnowStorm;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleLeaves".
+        /// </summary>
+        public InputAction @ToggleLeaves => m_Wrapper.m_Player_ToggleLeaves;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1460,6 +1590,21 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
             @OpenPauseMenu.started += instance.OnOpenPauseMenu;
             @OpenPauseMenu.performed += instance.OnOpenPauseMenu;
             @OpenPauseMenu.canceled += instance.OnOpenPauseMenu;
+            @ChangeToWhiteDay.started += instance.OnChangeToWhiteDay;
+            @ChangeToWhiteDay.performed += instance.OnChangeToWhiteDay;
+            @ChangeToWhiteDay.canceled += instance.OnChangeToWhiteDay;
+            @ChangeToSnowing.started += instance.OnChangeToSnowing;
+            @ChangeToSnowing.performed += instance.OnChangeToSnowing;
+            @ChangeToSnowing.canceled += instance.OnChangeToSnowing;
+            @ChangeToClearDay.started += instance.OnChangeToClearDay;
+            @ChangeToClearDay.performed += instance.OnChangeToClearDay;
+            @ChangeToClearDay.canceled += instance.OnChangeToClearDay;
+            @ChangeToSnowStorm.started += instance.OnChangeToSnowStorm;
+            @ChangeToSnowStorm.performed += instance.OnChangeToSnowStorm;
+            @ChangeToSnowStorm.canceled += instance.OnChangeToSnowStorm;
+            @ToggleLeaves.started += instance.OnToggleLeaves;
+            @ToggleLeaves.performed += instance.OnToggleLeaves;
+            @ToggleLeaves.canceled += instance.OnToggleLeaves;
         }
 
         /// <summary>
@@ -1510,6 +1655,21 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
             @OpenPauseMenu.started -= instance.OnOpenPauseMenu;
             @OpenPauseMenu.performed -= instance.OnOpenPauseMenu;
             @OpenPauseMenu.canceled -= instance.OnOpenPauseMenu;
+            @ChangeToWhiteDay.started -= instance.OnChangeToWhiteDay;
+            @ChangeToWhiteDay.performed -= instance.OnChangeToWhiteDay;
+            @ChangeToWhiteDay.canceled -= instance.OnChangeToWhiteDay;
+            @ChangeToSnowing.started -= instance.OnChangeToSnowing;
+            @ChangeToSnowing.performed -= instance.OnChangeToSnowing;
+            @ChangeToSnowing.canceled -= instance.OnChangeToSnowing;
+            @ChangeToClearDay.started -= instance.OnChangeToClearDay;
+            @ChangeToClearDay.performed -= instance.OnChangeToClearDay;
+            @ChangeToClearDay.canceled -= instance.OnChangeToClearDay;
+            @ChangeToSnowStorm.started -= instance.OnChangeToSnowStorm;
+            @ChangeToSnowStorm.performed -= instance.OnChangeToSnowStorm;
+            @ChangeToSnowStorm.canceled -= instance.OnChangeToSnowStorm;
+            @ToggleLeaves.started -= instance.OnToggleLeaves;
+            @ToggleLeaves.performed -= instance.OnToggleLeaves;
+            @ToggleLeaves.canceled -= instance.OnToggleLeaves;
         }
 
         /// <summary>
@@ -1901,6 +2061,41 @@ public partial class @InputActionsMapping: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOpenPauseMenu(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeToWhiteDay" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeToWhiteDay(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeToSnowing" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeToSnowing(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeToClearDay" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeToClearDay(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ChangeToSnowStorm" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnChangeToSnowStorm(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleLeaves" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleLeaves(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

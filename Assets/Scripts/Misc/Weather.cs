@@ -1,3 +1,4 @@
+using TM.Input;
 using TM.Player;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -17,6 +18,10 @@ public class Weather : MonoBehaviour
     public VisualEffect fogVFX;
     public AudioSource audioSource;
     public AudioSource instantSource;
+    public Material leaves1;
+    public Material leaves2;
+    public Material leaves3;
+    public Material leaves4;
     public UniversalRenderPipelineAsset asset;
     public Light sun;
     private float orinigalShadowDistance;
@@ -24,6 +29,7 @@ public class Weather : MonoBehaviour
     private float gustsTimer = 0f;
     private int snowSpawnRate;
     private bool playerIsInCave;
+    private bool greenLeaves = false;
 
     void Awake()
     {
@@ -33,13 +39,71 @@ public class Weather : MonoBehaviour
     private void Start()
     {
         ChangeWeather();
+        InputValues val = new InputValues();
+        val.pressed = true;
+        ToggleLeaves(val);
+
+        InputManager.Instance.RegisterListener("ToggleLeaves", ToggleLeaves, InputValueType.Button, true);
+        InputManager.Instance.RegisterListener("ChangeToClearDay", ChangeToClearDay, InputValueType.Button, true);
+        InputManager.Instance.RegisterListener("ChangeToWhiteDay", ChangeToWhiteDay, InputValueType.Button, true);
+        InputManager.Instance.RegisterListener("ChangeToSnowing", ChangeToSnowing, InputValueType.Button, true);
+        InputManager.Instance.RegisterListener("ChangeToSnowStorm", ChangeToSnowStorm, InputValueType.Button, true);
     }
 
     void OnDisable()
     {
         asset.shadowDistance = orinigalShadowDistance;
+        float defaultVal = 0.9f;
+        leaves1.SetFloat("_snowFactor", defaultVal);
+        leaves2.SetFloat("_snowFactor", defaultVal);
+        leaves3.SetFloat("_snowFactor", defaultVal);
+        leaves4.SetFloat("_snowFactor", defaultVal);
     }
+    public void ToggleLeaves(InputValues inputValues)
+    {
+        if (inputValues.pressed == true)
+        {
+            float val = this.greenLeaves ? -0.08f : 0.9f;
+            leaves1.SetFloat("_snowFactor", val);
+            leaves2.SetFloat("_snowFactor", val);
+            leaves3.SetFloat("_snowFactor", val);
+            leaves4.SetFloat("_snowFactor", val);
 
+            this.greenLeaves = !this.greenLeaves;
+        }
+    }
+    public void ChangeToClearDay(InputValues inputValues)
+    {
+        if (inputValues.pressed == true)
+        {
+            this.weatherState = WeatherState.Clear;
+            this.ApplyWeather();
+        }
+    }
+    public void ChangeToWhiteDay(InputValues inputValues)
+    {
+        if (inputValues.pressed == true)
+        {
+            this.weatherState = WeatherState.WhiteDay;
+            this.ApplyWeather();
+        }
+    }
+    public void ChangeToSnowing(InputValues inputValues)
+    {
+        if (inputValues.pressed == true)
+        {
+            this.weatherState = WeatherState.Snowing;
+            this.ApplyWeather();
+        }
+    }
+    public void ChangeToSnowStorm(InputValues inputValues)
+    {
+        if (inputValues.pressed == true)
+        {
+            this.weatherState = WeatherState.SnowStorm;
+            this.ApplyWeather();
+        }
+    }
     private void Update()
     {
         timer += Time.deltaTime;
@@ -56,7 +120,7 @@ public class Weather : MonoBehaviour
             {
                 this.gustsTimer = 0;
                 instantSource.PlayOneShot(Random.Range(0, 1f) < 0.5f ? SoundsManager.Instance.wind1 : SoundsManager.Instance.wind2);
-            }            
+            }
         }
     }
     private void ChangeWeather()
@@ -71,10 +135,10 @@ public class Weather : MonoBehaviour
             return;
 
         float roll = Random.Range(0f, total);
-        if (roll < clear)                            weatherState = WeatherState.Clear;
-        else if (roll < clear + snowing)             weatherState = WeatherState.Snowing;
+        if (roll < clear) weatherState = WeatherState.Clear;
+        else if (roll < clear + snowing) weatherState = WeatherState.Snowing;
         else if (roll < clear + snowing + snowstorm) weatherState = WeatherState.SnowStorm;
-        else                                         weatherState = WeatherState.WhiteDay;
+        else weatherState = WeatherState.WhiteDay;
 
         this.ApplyWeather();
     }

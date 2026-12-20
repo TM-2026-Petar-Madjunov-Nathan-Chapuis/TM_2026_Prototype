@@ -6,18 +6,22 @@ public class FoxHealth : HealthManager
     public Material foxMaterial;
     public float foxHurtWindow;
     private float? timer;
+    public void OnDisable()
+    {
+        this.foxMaterial.SetColor("_BaseColor", new Color(1f, 1f, 1f));
+    }
 
     public override void TakeDamage(float ammount, string source)
     {
         Debug.Log("Fox took damage : " + ammount + " by " + source + " they had " + this.health);
         this.GetComponent<AudioSource>().PlayOneShot(SoundsManager.Instance.foxRunSqueak);
         this.health -= ammount;
+        this.timer = foxHurtWindow;
+        this.foxMaterial.SetColor("_BaseColor", new Color(1f, 0.6f, 0.6f));
         if (this.health < 0)
         {
             this.Die(source);
         }
-        this.timer = foxHurtWindow;
-        this.foxMaterial.SetColor("_BaseColor", new Color(1f, 0.6f, 0.6f));
     }
     void Start()
     {

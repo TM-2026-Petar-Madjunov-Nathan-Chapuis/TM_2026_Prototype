@@ -20,7 +20,7 @@ public class DeathScreenManager : MonoBehaviour
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private SavingManager savingManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         root = uIDocument.rootVisualElement;
 
@@ -69,9 +69,6 @@ public class DeathScreenManager : MonoBehaviour
         {
             DisplayDeathScreen();
             CursorManager.Instance.ShowCursor();
-
-
-            savingManager.Save();
             SceneManager.LoadScene(0);
         }
             

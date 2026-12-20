@@ -73,7 +73,7 @@ Material:
     - _Tessellation: 38.57
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _OrthographicCameraPos: {r: 631.2985, g: 1271.082, b: 595.0941, a: 0}
+    - _OrthographicCameraPos: {r: 570.72046, g: 1235.9476, b: 603.17285, a: 0}
     - _OrthographicCameraSize: {r: 40, g: 40, b: 0, a: 0}
     - _SnowAmbientColor: {r: 0, g: 0.39999986, b: 1, a: 1}
     - _TerrainPos: {r: 750, g: 0, b: 750, a: 0}

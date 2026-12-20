@@ -35,15 +35,13 @@ namespace TM.Player
 
         void Start()
         {
-            //this.health = 100;
-            TakeDamage(0,"Who knows"); // to see if the player isnt already dead
+            this.health = 100;
         }
 
         public override void TakeDamage(float ammount, string source)
         {
             this.health -= ammount;
 
-            
             if (this.health <= 0)
             {
                 this.Die(source);
@@ -98,6 +96,7 @@ namespace TM.Player
             this.playerMetabolismWork = saveData.playerMetabolismWork;
             this.playerCorporalTemperature = saveData.playerCorporalTemperature;
             this.health = saveData.playerHealth;
+            TakeDamage(0, "A powerful energy"); // to see if player isnt already dead
         }
     }
     [Serializable]

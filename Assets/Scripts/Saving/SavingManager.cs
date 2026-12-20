@@ -115,7 +115,6 @@ namespace TM.Saving
                     }
                 }
             }
-            Debug.Log("GAme Loaded at " + path);
         }
     }
 }

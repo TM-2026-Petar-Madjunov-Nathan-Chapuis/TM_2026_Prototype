@@ -17,7 +17,9 @@ namespace TM.Player
         //[SerializeField] private float playerMetabolismWork; // in °
         //[SerializeField] private float playerThermalBlilan; // in °
         [SerializeField] private float deltaTemperature;
-        [SerializeField] private float timeCoefficient = 0.002f;
+        [SerializeField] private float timeCoefficient;
+        [SerializeField] private float timeCoefficientForCold = 0.001f;
+        private float timeCoefficientForHeat = 0.04f; // = timeCoefficientForCold*40
         private float wherePlayerHungerAndThirstIsTooLowToMaintainMetabolism = 50f; //à partir de combien, le metabolisme ne régule pas de 20°
         private float minimalBaseMetabloismWork = 10f; // le régulation minimale de temperature même si le joueur a 0 eau et 0 nourriture
         [field: SerializeField] public float roundedCorpralTemperature { get; private set; }
@@ -34,6 +36,7 @@ namespace TM.Player
 
         void Start()
         {
+            timeCoefficient = timeCoefficientForCold;
             playerInfo.playerCorporalTemperature = playerInfo.playerNormalCorporalTemperature;
         }
 
@@ -65,6 +68,15 @@ namespace TM.Player
             playerInfo.playerMetabolismWork = Math.Clamp(playerInfo.playerMetabolismWork, playerInfo.playerMinimumMetabolismWork, playerInfo.playerMaximumMetabolismWork);
 
             playerInfo.playerThermalBlilan = -(playerInfo.playerClothesResistance * deltaTemperature) + (playerInfo.playerMetabolismWork + playerInfo.playerBaseMetabolismwork);
+
+            if (playerInfo.playerThermalBlilan >= 0)
+            {
+                timeCoefficient = timeCoefficientForHeat;
+            }
+            else
+            {
+                timeCoefficient = timeCoefficientForCold;
+            }
             playerInfo.playerCorporalTemperature += playerInfo.playerThermalBlilan * timeCoefficient * Time.deltaTime;
         }
 

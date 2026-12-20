@@ -39,6 +39,8 @@ public class ItemWheelManager : MonoBehaviour
     }
     public void OnUILoaded(GeometryChangedEvent evt)
     {
+        if (itemWheelHolder == null || inventoryManager == null || vectorImager == null) return;
+
         itemPos = vectorImager.getAllSlotCenters(itemWheelHolder.resolvedStyle.width);
         itemWheelHolder.Clear();
         items = new VisualElement[this.inventoryManager.ItemWheelIds.Count()];

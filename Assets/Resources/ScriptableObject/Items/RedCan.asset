@@ -16,6 +16,8 @@ MonoBehaviour:
 
     Drink to quench thirst'
   size: {x: 1, y: 1}
+  uuid:
+    uuid: 583721904
   icon: {fileID: 21300000, guid: 03edd2dea1f182a44ae4745cc0e949fe, type: 3}
   iconRotated: {fileID: 21300000, guid: ecb388ec12e175c44812ccb587471a15, type: 3}
   useBehavior: {fileID: 11400000, guid: 9d0c9592e058e704fa41e2f005d88218, type: 2}

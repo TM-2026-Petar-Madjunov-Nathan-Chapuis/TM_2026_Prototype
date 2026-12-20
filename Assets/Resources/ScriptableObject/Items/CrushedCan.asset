@@ -16,6 +16,8 @@ MonoBehaviour:
 
 '
   size: {x: 1, y: 1}
+  uuid:
+    uuid: 1901158261
   icon: {fileID: 21300000, guid: cfd8e6bb74f8fb548a947043d8d68498, type: 3}
   iconRotated: {fileID: 21300000, guid: 6baaccaf3ab99f840a004cea7c64eb3c, type: 3}
   useBehavior: {fileID: 0}

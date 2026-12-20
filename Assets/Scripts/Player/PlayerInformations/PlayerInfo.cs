@@ -47,7 +47,7 @@ namespace TM.Player
                 this.Die(source);
             }
                 
-            else if(ammount > 5)//or use : source is not ("Hunger" or "Thirst" or "Hypothermia" or "Hyperthermia" or "Who knows")
+            else if (ammount > 5) //or use : source is not ("Hunger" or "Thirst" or "Hypothermia" or "Hyperthermia" or "Who knows")
             {
                 if(this.health >= 50)
                 {

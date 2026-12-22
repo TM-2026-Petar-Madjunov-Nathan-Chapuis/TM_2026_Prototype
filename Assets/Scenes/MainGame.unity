@@ -484,7 +484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weather
   weatherState: 0
   playerCamera: {fileID: 1892611301}
-  weatherProbabilities: {r: 1, g: 1, b: 1, a: 1}
+  weatherProbabilities: {r: 1, g: 0, b: 0, a: 0}
   weatherChangeTimer: 100000
   clear: {fileID: 2100000, guid: 365bf2e48d818c94d8b1e7db91a9300e, type: 2}
   whiteDay: {fileID: 2100000, guid: 8a1cf96a59aea54468cbd63ccec37ccc, type: 2}

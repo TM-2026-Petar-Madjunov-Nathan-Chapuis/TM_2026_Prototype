@@ -28,8 +28,8 @@ public class DeathScreenManager : MonoBehaviour
         GiveUpButton = DeathScreenBackground.Q<Button>("GiveUpButton");
         TryAgainButton = DeathScreenBackground.Q<Button>("TryAgainButton");
 
-        DeathScreenIsVisible = true;
-        DisplayDeathScreen();
+        DeathScreenBackground.style.display = DisplayStyle.None;
+        DeathScreenIsVisible = false;
 
     }
 
